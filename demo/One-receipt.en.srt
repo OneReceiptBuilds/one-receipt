@@ -207,3 +207,43 @@ The careful one passed all 300.
 00:02:13,083 --> 00:02:14,140
 No payment is made.
 
+48
+00:02:14,200 --> 00:02:15,940
+One order, five actions.
+
+49
+00:02:16,000 --> 00:02:21,980
+The local TraceAI export shows the return,
+the second read and the revised proposal.
+
+50
+00:02:22,040 --> 00:02:24,640
+The shortage rose from six to seven.
+
+51
+00:02:24,700 --> 00:02:26,584
+A trace exposed an error.
+
+52
+00:02:26,644 --> 00:02:30,940
+The old policy ignored a price difference of
+1.62 euros.
+
+53
+00:02:31,000 --> 00:02:35,140
+We corrected its label and added a real
+totals check.
+
+54
+00:02:35,200 --> 00:02:37,028
+Check every invoice line.
+
+55
+00:02:37,088 --> 00:02:43,072
+On 24 harder examples, all totals matched
+but every totals-only proposal failed.
+
+56
+00:02:43,132 --> 00:02:45,640
+Checking each line passed all 24.
+

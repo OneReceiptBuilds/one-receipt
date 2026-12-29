@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One Receipt · TraceAI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132d36;--muted:#4e6469;--brand:#08604a;--accent:#a53a1a;--paper:#fffefa;--border:#cecec2;--line:#ddded5;color:var(--ink);background:#f1f0e9;font:17px/1.43 system-ui,sans-serif;font-variant-numeric:tabular-nums;color-scheme:light}
+body,h1,h2,h3,p,ul,li,ol,dl,dd,pre{margin:0}button,summary{cursor:pointer}button{font:inherit;color:inherit}button:focus-visible,summary:focus-visible{outline:3px solid #d77c1c;outline-offset:3px}
+main,footer,.wrap{max-width:1280px;padding-inline:clamp(14px,4.2vw,54px);margin:auto}
+header{background:#102e36;color:white;border-bottom:4px solid #85d9b8}
+.wrap,.brand,.head,nav,.hero,.row,.cell,.meter,.step,.controls,.value{display:flex;align-items:center}
+.wrap,.head,.hero,.row,.value{justify-content:space-between}
+.wrap{gap:15px;min-height:84px;padding-block:12px}
+.brand{gap:15px}.brand svg{width:37px;flex-shrink:0}
+.brand b{display:block;font-size:23px;letter-spacing:-.04em}.brand small{display:block;color:#b1d6cb;font-size:.81rem}
+.controls{gap:18px}#sub{font-size:.87rem;font-weight:600;color:#d4ede4}#locale{background:none;border:1px solid #75939a;border-radius:8px;min-height:43px;min-width:50px;font-weight:700}
+nav{border-bottom:1px solid #c9cbbf;gap:clamp(10px,2.4vw,25px)}
+nav button{font-weight:680;min-height:58px;background:transparent;border:none;border-bottom:4px solid transparent;padding:8px 0 5px;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--brand);border-color:var(--brand)}
+.hero{align-items:flex-start;margin:22px 0 20px;gap:14px}
+h1{font-size:clamp(1.63rem,3vw,2.32rem);font-weight:770;line-height:1.13;letter-spacing:-.046em;text-wrap:balance}
+.hero p{margin-top:7px;max-width:81ch;color:var(--muted);font-size:1.045rem}
+.stamp{flex-shrink:0;align-self:center;text-align:center;border:2px solid currentColor;border-radius:7px;background:#e1f4e8;font-weight:750;color:#095a45;padding:8px 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{padding:21px 23px;border:1px solid var(--border);border-radius:16px;background:var(--paper)}
+h2{font-size:1.22rem;letter-spacing:-.03em;line-height:1.22}h3{font-size:1.1rem;line-height:1.28;letter-spacing:-.022em}
+.head{gap:12px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid #d3d5ca}
+.code,code,pre{font:600 .86rem/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.code{color:var(--muted)}
+ol{list-style:none;padding:0}
+.step{position:relative;gap:14px;min-height:70px;padding-block:13px;border-bottom:1px solid var(--line)}
+.step:last-child{padding-bottom:0;border-bottom:0}
+.index{flex:0 0 33px;text-align:center;line-height:33px;color:#0b5b49;font-weight:760;background:#dceee7;border-radius:50%}
+.step p,.note,.pair p,.pair small{color:var(--muted);font-size:.96rem;line-height:1.4;margin-top:3px}
+.step h3{display:inline}.ms{margin-left:auto;white-space:nowrap;color:#52666b;font-size:.91rem}
+.warn .index,.bad{background:#ffeadf;color:var(--accent)}
+.dark{background:#143740;color:#fff;border-color:#143740}.dark p{color:#dbeae7}
+.eyebrow{font-size:.81rem;letter-spacing:.058em;text-transform:uppercase;font-weight:740;color:var(--brand)}.dark .eyebrow{color:#a5edd4}
+.number{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.05em;font-weight:780;margin:8px 0 12px}
+.bad,.good{border-radius:7px;padding:4px 9px;font-weight:760}
+.good{background:#e2f2eb;color:#125a46}
+.away{margin-top:16px}.dark .number{color:#ffe49b}.dark .tag{font-weight:680;color:#ffe49b}
+.row{padding:5px 0;gap:8px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0;padding-bottom:0}.row:first-child{padding-top:0}
+.row b:last-child{flex-shrink:0}.checks{margin-top:10px}
+.row i{font-style:normal;color:var(--muted);font-size:.91rem}
+.tagline{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;color:var(--muted);font-size:.84rem;margin-top:15px}
+.pair{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.pair section{border:1px solid var(--line);border-radius:12px;padding:17px}
+.pair small{display:block;font-size:.83rem;margin-top:12px}
+.pair .number{font-size:2.05rem}
+.pair h3{margin:13px 0 7px}.short{max-width:54ch}
+.calc{background:#f3f2eb;border-radius:9px;padding:16px;margin:17px 0 0;font-weight:710;font-size:1.16rem;letter-spacing:-.012em}
+.tally{display:grid;grid-template-columns:1.45fr repeat(3,minmax(0,1fr));margin-top:12px}
+.tally>div{padding:17px 10px;display:flex;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid var(--line);font-size:.98rem}
+.tally>div:nth-child(4n+1){text-align:left;justify-content:start;padding-left:0;font-weight:680}
+.tally .headcell{font-weight:580;color:var(--muted);font-size:.9rem}
+.tally .num{font-size:1.21rem;line-height:1.36;white-space:nowrap}
+#proof{margin:33px auto 0;border-top:1px solid var(--border)}
+summary{padding:16px 0;font-weight:650}summary small{font-weight:470;color:#486260}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;max-height:62vh;overflow:auto;background:#fff;padding:1em;border-radius:12px}
+footer{padding-block:3px 28px;color:var(--muted);font-size:.86rem}
+@media(min-width:1200px){.hero p{font-size:1.06rem}.grid{gap:24px}.step{min-height:73px}}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px}.side .away{margin-top:0}.hero{flex-wrap:wrap}.stamp{font-size:.88rem;padding:5px 10px}.panel{padding:17px}.brand b{font-size:1.18rem}#sub{display:none}}
+@media(max-width:620px){:root{font-size:16px}.wrap{min-height:75px}.brand svg{width:29px}.brand{gap:10px}.brand small{font-size:.76rem}nav{justify-content:space-between;gap:6px}nav button{font-size:.91rem;min-height:52px}.hero{margin:17px 0;gap:9px}.step{gap:9px;align-items:flex-start}.step h3{font-size:1.022rem}.index{flex-basis:26px;line-height:26px;font-size:.9rem}.ms{display:none}.side,.pair{grid-template-columns:1fr}.tally{grid-template-columns:1.35fr 1fr 1fr 1fr}.tally>div,.tally .headcell{font-size:.8rem;padding:12px 2px;overflow-wrap:anywhere}.tally .num{font-size:.93rem;padding:2px 3px}.panel{padding:14px}.head{gap:6px}.calc{font-size:1.04rem}.code{font-size:.8rem}.tagline{font-size:.8rem}.pair{gap:10px}.pair section{padding:13px}.wrap{gap:6px}#locale{min-width:45px}}
+@media(max-width:374px){.tally .headcell{font-size:.72rem}.tally>div:nth-child(4n+1){font-size:.795rem}.tally .num{font-size:.85rem}nav button{font-size:.82rem}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 40 48" aria-hidden="true"><path fill="#a5eed4" d="M3 2h34v44l-6-4-5 4-6-4-6 4-5-4-6 4Z"/><path fill="none" stroke="#11363b" stroke-width="2.6" d="M10 12h20M10 19h12M10 26h18"/><circle cx="31" cy="33" r="8" fill="#ffdb85"/><path fill="none" stroke="#143740" stroke-width="2" d="m27 33 3 3 5-6"/></svg>
+<div><b>One Receipt</b><small id="brand"></small></div></div><div class="controls"><div id="sub"></div><button id="locale" type="button">ES</button></div></div></header>
+<main><nav id="nav" aria-label="Evidence"></nav><div id="view" aria-live="polite"></div><details id="proof"><summary></summary><pre></pre></details><noscript>Open in a browser with JavaScript to inspect the trace.</noscript></main><footer></footer>
+<script id="data" type="application/json">%%JSON%%</script>
+<script>%%VIEW%%</script></body></html>

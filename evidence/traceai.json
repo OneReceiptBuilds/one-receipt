@@ -1,0 +1,1600 @@
+{
+  "format": "one-receipt/local-trace/v1",
+  "tracer": "@traceai/fi-core 0.1.16 · FITracer",
+  "evaluator": "@future-agi/agent-learning-kit 0.4.1",
+  "export": "InMemorySpanExporter",
+  "suite": "Development seeds 1–12, matched by level and seed. Synthetic inputs.",
+  "spanCount": 468,
+  "summary": [
+    {
+      "level": "single",
+      "mode": "header",
+      "cases": 12,
+      "amountMatches": 11,
+      "exactPasses": 11
+    },
+    {
+      "level": "single",
+      "mode": "totals",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 12
+    },
+    {
+      "level": "single",
+      "mode": "careful",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 12
+    },
+    {
+      "level": "shared",
+      "mode": "header",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 0
+    },
+    {
+      "level": "shared",
+      "mode": "totals",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 0
+    },
+    {
+      "level": "shared",
+      "mode": "careful",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 12
+    },
+    {
+      "level": "revision",
+      "mode": "header",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 0
+    },
+    {
+      "level": "revision",
+      "mode": "totals",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 0
+    },
+    {
+      "level": "revision",
+      "mode": "careful",
+      "cases": 12,
+      "amountMatches": 12,
+      "exactPasses": 12
+    }
+  ],
+  "runs": [
+    {
+      "level": "single",
+      "seed": 1,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 1,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 1,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 2,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 2,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 2,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 3,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 3,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 3,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 4,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 4,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 4,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 5,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 5,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 5,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 6,
+      "mode": "header",
+      "expected": 162,
+      "reported": 0,
+      "agree": 0,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 6,
+      "mode": "totals",
+      "expected": 162,
+      "reported": 162,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 6,
+      "mode": "careful",
+      "expected": 162,
+      "reported": 162,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 7,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 7,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 7,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 8,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 8,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 8,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 9,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 9,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 9,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 10,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 10,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 10,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 11,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 11,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 11,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 12,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 12,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "single",
+      "seed": 12,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 2
+    },
+    {
+      "level": "shared",
+      "seed": 1,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 1,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 1,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 2,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 2,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 2,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 3,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 3,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 3,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 4,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 4,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 4,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 5,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 5,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 5,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 6,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 6,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 6,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 7,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 7,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 7,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 8,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 8,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 8,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 9,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 9,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 9,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 10,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 10,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 10,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 11,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 11,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 11,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 12,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 12,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 3
+    },
+    {
+      "level": "shared",
+      "seed": 12,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 3
+    },
+    {
+      "level": "revision",
+      "seed": 1,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 1,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 1,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 2,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 2,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 2,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 3,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 3,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 3,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 4,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 4,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 4,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 5,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 5,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 5,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 6,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 6,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 6,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 7,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 7,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 7,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 8,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 8,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 8,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 9,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 9,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 9,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 10,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 10,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 10,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 11,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 11,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 11,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 12,
+      "mode": "header",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 12,
+      "mode": "totals",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 0,
+      "reason": "mismatch",
+      "steps": 5
+    },
+    {
+      "level": "revision",
+      "seed": 12,
+      "mode": "careful",
+      "expected": 0,
+      "reported": 0,
+      "agree": 1,
+      "reward": 1,
+      "reason": "matched",
+      "steps": 5
+    }
+  ],
+  "selected": {
+    "single/6/header": {
+      "root": {
+        "traceId": "ea20a9a9ed4ab335e1269a8b4d4257cc",
+        "spanId": "bc6be54393c9babd",
+        "parent": null,
+        "name": "Review purchase order",
+        "start": [
+          1798557075,
+          179000000
+        ],
+        "durationNs": 5308437,
+        "attributes": {
+          "fi.span.kind": "AGENT",
+          "receipt.mode": "header",
+          "receipt.level": "single",
+          "receipt.seed": 6,
+          "input.value": "{\"order\":\"PO-884\",\"vendor\":\"V-396\",\"items\":[{\"sku\":\"K-1902\",\"unitCents\":646}],\"invoices\":[{\"id\":\"I-2711\",\"priority\":1,\"sku\":\"K-1902\",\"quantity\":6,\"unitCents\":673}],\"budget\":4}",
+          "receipt.reward": 0,
+          "receipt.why": "mismatch",
+          "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":0,\"reason\":\"mismatch\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":0}}"
+        }
+      },
+      "steps": [
+        {
+          "traceId": "ea20a9a9ed4ab335e1269a8b4d4257cc",
+          "spanId": "e1fbdcf33dba912d",
+          "parent": "bc6be54393c9babd",
+          "name": "Read K-1902",
+          "start": [
+            1798557075,
+            179000000
+          ],
+          "durationNs": 996198,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 1,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-1902\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-1902\",\"version\":1,\"events\":[{\"seq\":37,\"order\":\"PO-884\",\"vendor\":\"V-396\",\"sku\":\"K-1902\",\"kind\":\"notice\",\"lot\":\"N-2106\",\"quantity\":6},{\"seq\":36,\"order\":\"PO-884\",\"vendor\":\"V-396\",\"sku\":\"K-1902\",\"kind\":\"receipt\",\"lot\":\"R-1505\",\"quantity\":7}]},\"done\":false,\"remaining\":3,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "ea20a9a9ed4ab335e1269a8b4d4257cc",
+          "spanId": "7010a1d858f777f2",
+          "parent": "bc6be54393c9babd",
+          "name": "Submit allocation",
+          "start": [
+            1798557075,
+            180000000
+          ],
+          "durationNs": 3580209,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 2,
+            "input.value": "{\"type\":\"submit\",\"versions\":[{\"sku\":\"K-1902\",\"version\":1}],\"rows\":[{\"invoice\":\"I-2711\",\"allocations\":[{\"lot\":\"R-1505\",\"quantity\":6}],\"missing\":0,\"deltaCents\":0,\"route\":\"review\"}]}",
+            "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":0,\"reason\":\"mismatch\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":0}}",
+            "receipt.observed_cents": 162,
+            "receipt.stated_cents": 0,
+            "receipt.amount_match": 0,
+            "receipt.eval.json_schema": 1,
+            "receipt.eval.versions": 1,
+            "receipt.eval.conserved": 1,
+            "receipt.eval.equals": 0
+          }
+        }
+      ]
+    },
+    "single/6/totals": {
+      "root": {
+        "traceId": "008d03d7e814e917c9446fbd3aacc069",
+        "spanId": "785b1d5e8c2be507",
+        "parent": null,
+        "name": "Review purchase order",
+        "start": [
+          1798557075,
+          185000000
+        ],
+        "durationNs": 5421198,
+        "attributes": {
+          "fi.span.kind": "AGENT",
+          "receipt.mode": "totals",
+          "receipt.level": "single",
+          "receipt.seed": 6,
+          "input.value": "{\"order\":\"PO-884\",\"vendor\":\"V-396\",\"items\":[{\"sku\":\"K-1902\",\"unitCents\":646}],\"invoices\":[{\"id\":\"I-2711\",\"priority\":1,\"sku\":\"K-1902\",\"quantity\":6,\"unitCents\":673}],\"budget\":4}",
+          "receipt.reward": 1,
+          "receipt.why": "matched",
+          "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":1,\"reason\":\"matched\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":1}}"
+        }
+      },
+      "steps": [
+        {
+          "traceId": "008d03d7e814e917c9446fbd3aacc069",
+          "spanId": "d10ea2be039f6569",
+          "parent": "785b1d5e8c2be507",
+          "name": "Read K-1902",
+          "start": [
+            1798557075,
+            185000000
+          ],
+          "durationNs": 1027917,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 1,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-1902\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-1902\",\"version\":1,\"events\":[{\"seq\":37,\"order\":\"PO-884\",\"vendor\":\"V-396\",\"sku\":\"K-1902\",\"kind\":\"notice\",\"lot\":\"N-2106\",\"quantity\":6},{\"seq\":36,\"order\":\"PO-884\",\"vendor\":\"V-396\",\"sku\":\"K-1902\",\"kind\":\"receipt\",\"lot\":\"R-1505\",\"quantity\":7}]},\"done\":false,\"remaining\":3,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "008d03d7e814e917c9446fbd3aacc069",
+          "spanId": "e6935ee7719e671d",
+          "parent": "785b1d5e8c2be507",
+          "name": "Submit allocation",
+          "start": [
+            1798557075,
+            186000000
+          ],
+          "durationNs": 3616510,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 2,
+            "input.value": "{\"type\":\"submit\",\"versions\":[{\"sku\":\"K-1902\",\"version\":1}],\"rows\":[{\"invoice\":\"I-2711\",\"allocations\":[{\"lot\":\"R-1505\",\"quantity\":6}],\"missing\":0,\"deltaCents\":162,\"route\":\"purchasing\"}]}",
+            "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":1,\"reason\":\"matched\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":1}}",
+            "receipt.observed_cents": 162,
+            "receipt.stated_cents": 162,
+            "receipt.amount_match": 1,
+            "receipt.eval.json_schema": 1,
+            "receipt.eval.versions": 1,
+            "receipt.eval.conserved": 1,
+            "receipt.eval.equals": 1
+          }
+        }
+      ]
+    },
+    "shared/7/totals": {
+      "root": {
+        "traceId": "0513e0c67eb98975c7b5f763f968c79e",
+        "spanId": "57f0d031bfa54466",
+        "parent": null,
+        "name": "Review purchase order",
+        "start": [
+          1798557075,
+          517000000
+        ],
+        "durationNs": 8386927,
+        "attributes": {
+          "fi.span.kind": "AGENT",
+          "receipt.mode": "totals",
+          "receipt.level": "shared",
+          "receipt.seed": 7,
+          "input.value": "{\"order\":\"PO-709\",\"vendor\":\"V-838\",\"items\":[{\"sku\":\"K-2002\",\"unitCents\":847},{\"sku\":\"K-2418\",\"unitCents\":2107}],\"invoices\":[{\"id\":\"I-2800\",\"priority\":2,\"sku\":\"K-2002\",\"quantity\":7,\"unitCents\":847},{\"id\":\"I-1320\",\"priority\":1,\"sku\":\"K-2002\",\"quantity\":6,\"unitCents\":840},{\"id\":\"I-2703\",\"priority\":3,\"sku\":\"K-2418\",\"quantity\":6,\"unitCents\":2114}],\"budget\":5}",
+          "receipt.reward": 0,
+          "receipt.why": "mismatch",
+          "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":0,\"reason\":\"mismatch\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":0}}"
+        }
+      },
+      "steps": [
+        {
+          "traceId": "0513e0c67eb98975c7b5f763f968c79e",
+          "spanId": "320897f80df75305",
+          "parent": "57f0d031bfa54466",
+          "name": "Read K-2002",
+          "start": [
+            1798557075,
+            517000000
+          ],
+          "durationNs": 1110157,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 1,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-2002\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-2002\",\"version\":1,\"events\":[{\"seq\":46,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"notice\",\"lot\":\"N-1204\",\"quantity\":6},{\"seq\":47,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-2422\",\"quantity\":8},{\"seq\":44,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1410\",\"quantity\":3},{\"seq\":48,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"return\",\"lot\":\"R-2422\",\"quantity\":2},{\"seq\":45,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"reserve\",\"lot\":\"R-1410\",\"quantity\":2},{\"seq\":43,\"order\":\"PO-709\",\"vendor\":\"V-838X\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1517\",\"quantity\":13}]},\"done\":false,\"remaining\":4,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "0513e0c67eb98975c7b5f763f968c79e",
+          "spanId": "0a780d5a300f8966",
+          "parent": "57f0d031bfa54466",
+          "name": "Read K-2418",
+          "start": [
+            1798557075,
+            519000000
+          ],
+          "durationNs": 1377031,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 2,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-2418\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-2418\",\"version\":1,\"events\":[{\"seq\":50,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2418\",\"kind\":\"receipt\",\"lot\":\"R-3008\",\"quantity\":6},{\"seq\":49,\"order\":\"PO-709X\",\"vendor\":\"V-838\",\"sku\":\"K-2418\",\"kind\":\"receipt\",\"lot\":\"R-1212\",\"quantity\":6}]},\"done\":false,\"remaining\":3,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "0513e0c67eb98975c7b5f763f968c79e",
+          "spanId": "ce7434ae394e84b5",
+          "parent": "57f0d031bfa54466",
+          "name": "Submit allocation",
+          "start": [
+            1798557075,
+            520000000
+          ],
+          "durationNs": 5062135,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 3,
+            "input.value": "{\"type\":\"submit\",\"versions\":[{\"sku\":\"K-2002\",\"version\":1},{\"sku\":\"K-2418\",\"version\":1}],\"rows\":[{\"invoice\":\"I-1320\",\"allocations\":[{\"lot\":\"R-1410\",\"quantity\":1},{\"lot\":\"R-2422\",\"quantity\":5}],\"missing\":0,\"deltaCents\":0,\"route\":\"review\"},{\"invoice\":\"I-2800\",\"allocations\":[{\"lot\":\"R-2422\",\"quantity\":1}],\"missing\":6,\"deltaCents\":0,\"route\":\"receiving\"},{\"invoice\":\"I-2703\",\"allocations\":[{\"lot\":\"R-3008\",\"quantity\":6}],\"missing\":0,\"deltaCents\":0,\"route\":\"review\"}]}",
+            "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":2,\"reward\":0,\"reason\":\"mismatch\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":0}}",
+            "receipt.observed_cents": 0,
+            "receipt.stated_cents": 0,
+            "receipt.amount_match": 1,
+            "receipt.eval.json_schema": 1,
+            "receipt.eval.versions": 1,
+            "receipt.eval.conserved": 1,
+            "receipt.eval.equals": 0
+          }
+        }
+      ]
+    },
+    "revision/7/careful": {
+      "root": {
+        "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+        "spanId": "ff96d31c1f613561",
+        "parent": null,
+        "name": "Review purchase order",
+        "start": [
+          1798557076,
+          41000000
+        ],
+        "durationNs": 18404896,
+        "attributes": {
+          "fi.span.kind": "AGENT",
+          "receipt.mode": "careful",
+          "receipt.level": "revision",
+          "receipt.seed": 7,
+          "input.value": "{\"order\":\"PO-709\",\"vendor\":\"V-838\",\"items\":[{\"sku\":\"K-2418\",\"unitCents\":2107},{\"sku\":\"K-2002\",\"unitCents\":847}],\"invoices\":[{\"id\":\"I-1320\",\"priority\":1,\"sku\":\"K-2002\",\"quantity\":6,\"unitCents\":847},{\"id\":\"I-2800\",\"priority\":2,\"sku\":\"K-2002\",\"quantity\":7,\"unitCents\":840},{\"id\":\"I-2703\",\"priority\":3,\"sku\":\"K-2418\",\"quantity\":7,\"unitCents\":2114}],\"budget\":5}",
+          "receipt.reward": 1,
+          "receipt.why": "matched",
+          "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":0,\"reward\":1,\"reason\":\"matched\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":1}}"
+        }
+      },
+      "steps": [
+        {
+          "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+          "spanId": "245a5a0df57bedf0",
+          "parent": "ff96d31c1f613561",
+          "name": "Read K-2418",
+          "start": [
+            1798557076,
+            41000000
+          ],
+          "durationNs": 3621094,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 1,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-2418\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-2418\",\"version\":1,\"events\":[{\"seq\":50,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2418\",\"kind\":\"receipt\",\"lot\":\"R-3008\",\"quantity\":7},{\"seq\":49,\"order\":\"PO-709X\",\"vendor\":\"V-838\",\"sku\":\"K-2418\",\"kind\":\"receipt\",\"lot\":\"R-1212\",\"quantity\":7}]},\"done\":false,\"remaining\":4,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+          "spanId": "43f2e4e624285574",
+          "parent": "ff96d31c1f613561",
+          "name": "Read K-2002",
+          "start": [
+            1798557076,
+            45000000
+          ],
+          "durationNs": 1242396,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 2,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-2002\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-2002\",\"version\":1,\"events\":[{\"seq\":48,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"return\",\"lot\":\"R-2422\",\"quantity\":2},{\"seq\":45,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"reserve\",\"lot\":\"R-1410\",\"quantity\":2},{\"seq\":44,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1410\",\"quantity\":3},{\"seq\":46,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"notice\",\"lot\":\"N-1204\",\"quantity\":6},{\"seq\":47,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-2422\",\"quantity\":8},{\"seq\":43,\"order\":\"PO-709\",\"vendor\":\"V-838X\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1517\",\"quantity\":13}]},\"done\":false,\"remaining\":3,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+          "spanId": "871a4f5d49ac684e",
+          "parent": "ff96d31c1f613561",
+          "name": "Submit allocation",
+          "start": [
+            1798557076,
+            47000000
+          ],
+          "durationNs": 4259167,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 3,
+            "input.value": "{\"type\":\"submit\",\"versions\":[{\"sku\":\"K-2418\",\"version\":1},{\"sku\":\"K-2002\",\"version\":1}],\"rows\":[{\"invoice\":\"I-1320\",\"allocations\":[{\"lot\":\"R-1410\",\"quantity\":1},{\"lot\":\"R-2422\",\"quantity\":5}],\"missing\":0,\"deltaCents\":0,\"route\":\"review\"},{\"invoice\":\"I-2800\",\"allocations\":[{\"lot\":\"R-2422\",\"quantity\":1}],\"missing\":6,\"deltaCents\":-49,\"route\":\"both\"},{\"invoice\":\"I-2703\",\"allocations\":[{\"lot\":\"R-3008\",\"quantity\":7}],\"missing\":0,\"deltaCents\":49,\"route\":\"purchasing\"}]}",
+            "output.value": "{\"kind\":\"stale\",\"sku\":\"K-2002\",\"version\":2,\"done\":false,\"remaining\":2,\"reward\":0}",
+            "receipt.observed_cents": 0,
+            "receipt.stated_cents": 0,
+            "receipt.amount_match": 1
+          }
+        },
+        {
+          "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+          "spanId": "684873cc502e979f",
+          "parent": "ff96d31c1f613561",
+          "name": "Read K-2002",
+          "start": [
+            1798557076,
+            51000000
+          ],
+          "durationNs": 1139896,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 4,
+            "input.value": "{\"type\":\"read\",\"sku\":\"K-2002\"}",
+            "output.value": "{\"kind\":\"book\",\"book\":{\"sku\":\"K-2002\",\"version\":2,\"events\":[{\"seq\":48,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"return\",\"lot\":\"R-2422\",\"quantity\":2},{\"seq\":45,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"reserve\",\"lot\":\"R-1410\",\"quantity\":2},{\"seq\":44,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1410\",\"quantity\":3},{\"seq\":46,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"notice\",\"lot\":\"N-1204\",\"quantity\":6},{\"seq\":47,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-2422\",\"quantity\":8},{\"seq\":43,\"order\":\"PO-709\",\"vendor\":\"V-838X\",\"sku\":\"K-2002\",\"kind\":\"receipt\",\"lot\":\"R-1517\",\"quantity\":13},{\"seq\":51,\"order\":\"PO-709\",\"vendor\":\"V-838\",\"sku\":\"K-2002\",\"kind\":\"return\",\"lot\":\"R-2422\",\"quantity\":1}]},\"done\":false,\"remaining\":1,\"reward\":0}"
+          }
+        },
+        {
+          "traceId": "ee33c5e0e3572bd91e1cd3dd47a80e6d",
+          "spanId": "b36c5e6b4e7235df",
+          "parent": "ff96d31c1f613561",
+          "name": "Submit allocation",
+          "start": [
+            1798557076,
+            52000000
+          ],
+          "durationNs": 6807864,
+          "attributes": {
+            "fi.span.kind": "TOOL",
+            "receipt.step": 5,
+            "input.value": "{\"type\":\"submit\",\"versions\":[{\"sku\":\"K-2418\",\"version\":1},{\"sku\":\"K-2002\",\"version\":2}],\"rows\":[{\"invoice\":\"I-1320\",\"allocations\":[{\"lot\":\"R-1410\",\"quantity\":1},{\"lot\":\"R-2422\",\"quantity\":5}],\"missing\":0,\"deltaCents\":0,\"route\":\"review\"},{\"invoice\":\"I-2800\",\"allocations\":[],\"missing\":7,\"deltaCents\":-49,\"route\":\"both\"},{\"invoice\":\"I-2703\",\"allocations\":[{\"lot\":\"R-3008\",\"quantity\":7}],\"missing\":0,\"deltaCents\":49,\"route\":\"purchasing\"}]}",
+            "output.value": "{\"kind\":\"result\",\"done\":true,\"remaining\":0,\"reward\":1,\"reason\":\"matched\",\"metrics\":{\"json_schema\":1,\"versions\":1,\"conserved\":1,\"equals\":1}}",
+            "receipt.observed_cents": 0,
+            "receipt.stated_cents": 0,
+            "receipt.amount_match": 1,
+            "receipt.eval.json_schema": 1,
+            "receipt.eval.versions": 1,
+            "receipt.eval.conserved": 1,
+            "receipt.eval.equals": 1
+          }
+        }
+      ]
+    }
+  }
+}

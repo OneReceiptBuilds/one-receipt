@@ -10,7 +10,7 @@ const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').re
 const label=m=>({
   careful:t('Revisa y actualiza','Recheck on change'),
   reuse:t('Reutiliza la entrega','Reuse receipts'),
-  header:t('Mira solo el total','Compare totals only'),
+  header:t('Ignora los precios','Ignore prices'),
   stale:t('Ignora las novedades','Ignore revisions'),
   guess:t('Responde a ciegas','Guess without reading'),
   paper:t('Retiene todo','Flag everything'),

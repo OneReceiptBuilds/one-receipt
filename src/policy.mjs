@@ -40,7 +40,23 @@ export function propose(brief,observations,mode='careful') {
 }
 
 export const MODES=['careful','idle','cheat','reuse','header','stale','paper','guess'];
+// The historical eight-policy comparison is frozen. This ninth diagnostic
+// checks invoice totals first and opens a line review only when they differ.
+export function compareTotals(brief) {
+  const prices=new Map(brief.items.map(it=>[it.sku,it.unitCents]));
+  let contract=0,invoiced=0;
+  for(const entry of brief.invoices) {
+    if(!prices.has(entry.sku))throw Error('No price for item');
+    contract+=prices.get(entry.sku)*entry.quantity;
+    invoiced+=entry.unitCents*entry.quantity;
+  }
+  return {contract,invoiced};
+}
 export function policy(mode,brief) {
+  if(mode==='totals') {
+    const {contract,invoiced}=compareTotals(brief);
+    mode=contract===invoiced?'header':'careful';
+  }
   if (!MODES.includes(mode))throw Error('Unknown policy');
   const seen=new Map();
   let first;

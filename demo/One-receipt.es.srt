@@ -204,3 +204,44 @@ La de revisión acertó los 300.
 00:02:12,724 --> 00:02:14,140
 No se realiza ningún pago.
 
+47
+00:02:14,200 --> 00:02:16,017
+Un pedido y cinco acciones.
+
+48
+00:02:16,077 --> 00:02:22,276
+La traza local de TraceAI muestra la
+devolución, la nueva consulta y el reparto
+corregido.
+
+49
+00:02:22,336 --> 00:02:24,640
+El déficit subió de seis a siete.
+
+50
+00:02:24,700 --> 00:02:26,708
+Una traza reveló un error.
+
+51
+00:02:26,768 --> 00:02:29,969
+La regla ignoró 1,62 euros de diferencia.
+
+52
+00:02:30,029 --> 00:02:35,140
+Corregimos su nombre y añadimos una
+comparación real de totales.
+
+53
+00:02:35,200 --> 00:02:37,294
+Revisa cada línea de la factura.
+
+54
+00:02:37,354 --> 00:02:40,525
+En los 24 casos complejos los totales
+cuadraban.
+
+55
+00:02:40,585 --> 00:02:45,640
+La comparación global falló en todos y la
+revisión por línea acertó los 24.
+
