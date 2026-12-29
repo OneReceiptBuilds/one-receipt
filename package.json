@@ -1,0 +1,20 @@
+{
+  "name": "one-receipt-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rehearse line-level receipt checks with an offline agent learning environment.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "@future-agi/agent-learning-kit": "0.4.1"
+  },
+  "devDependencies": {
+    "@rollup/wasm-node": "5.2.1"
+  }
+}

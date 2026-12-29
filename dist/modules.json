@@ -1,0 +1,32 @@
+{
+  "sha256": "73c29bb6f0a1646997a1a4f8f5441fa7f0e1bf922426e208e3e3c2cc95990259",
+  "used": [
+    "src/cases.mjs",
+    "src/reference.mjs",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/execution-mode.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/autoeval/types.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/string.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/json.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/similarity.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/types.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/context-precision.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/context-recall.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/faithfulness.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/answer-relevance.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/rag/context-relevance.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/code/types.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/code/sql-injection.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/code/xss-detection.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/code/secrets-detection.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/code/index.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/hallucination/types.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/hallucination/detection.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/metrics/index.js",
+    "node_modules/@future-agi/agent-learning-kit/dist/esm/local/evaluator.js",
+    "src/metrics.mjs",
+    "src/env.mjs",
+    "src/policy.mjs",
+    "src/run.mjs",
+    "web/main.mjs"
+  ]
+}

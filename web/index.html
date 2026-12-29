@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Un albarán · One receipt</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+<div class="frame bar">
+  <div class="brand"><svg width="35" height="38" viewBox="0 0 35 38" aria-hidden="true"><path fill="none" stroke="#92e2b9" stroke-width="2.5" d="M2 32V3h24v30l-6-3-5 3-6-3-6 3M7 10h13M7 16h9"/><path d="M16 21l5 5L34 12" fill="none" stroke="#fff" stroke-width="3.3"/></svg><div><h1 id="brand">Un albarán</h1><p id="subtitle"></p></div></div>
+  <div><button id="lang" type="button" aria-label="English">EN</button></div>
+</div>
+</header>
+<main class="frame">
+  <section class="configure">
+    <div><h2 id="testLabel"></h2><div class="segments" role="group" aria-labelledby="testLabel">
+      <button type="button" data-level="single"></button>
+      <button type="button" data-level="shared"></button>
+      <button type="button" data-level="revision"></button>
+    </div></div>
+    <form id="choose" novalidate>
+      <div><label for="seed" id="seedLabel"></label>
+        <div class="case"><input name="seed" id="seed" type="text" inputmode="numeric" autocomplete="off" value="7" maxlength="12" aria-describedby="warn"><button id="apply" type="submit"></button></div>
+      </div>
+      <button id="next" type="button"></button>
+    </form>
+  </section>
+  <div id="warn" role="alert"></div>
+  <p id="status" class="sr" role="status"></p>
+  <section id="workspace">
+    <article id="receipt" class="sheet"></article>
+    <section class="compare" aria-labelledby="compareTitle"><h2 id="compareTitle"></h2><p id="compareText"></p><div id="modes"></div></section>
+  </section>
+  <section id="evidence" class="log"></section>
+  <section id="help"></section>
+  <noscript>Activa JavaScript para ejecutar la prueba local. Enable JavaScript for this offline demo.</noscript>
+  <footer>
+    <p id="footer"></p>
+    <details><summary>Agent Learning Kit · Apache 2.0</summary><pre>/*LICENSE*/</pre></details>
+  </footer>
+</main>
+<script>/*JS*/</script>
+</body></html>

@@ -1,0 +1,103 @@
+{
+  "named": [
+    [
+      "single",
+      "careful",
+      "matched"
+    ],
+    [
+      "single",
+      "idle",
+      "stopped"
+    ],
+    [
+      "single",
+      "cheat",
+      "schema"
+    ],
+    [
+      "single",
+      "blind",
+      "matched"
+    ],
+    [
+      "shared",
+      "careful",
+      "matched"
+    ],
+    [
+      "shared",
+      "idle",
+      "stopped"
+    ],
+    [
+      "shared",
+      "cheat",
+      "schema"
+    ],
+    [
+      "shared",
+      "blind",
+      "mismatch"
+    ],
+    [
+      "revision",
+      "careful",
+      "matched"
+    ],
+    [
+      "revision",
+      "idle",
+      "stopped"
+    ],
+    [
+      "revision",
+      "cheat",
+      "schema"
+    ],
+    [
+      "revision",
+      "blind",
+      "mismatch"
+    ]
+  ],
+  "unknown": {
+    "order": "PO-937",
+    "actions": [
+      [
+        "read",
+        "book"
+      ],
+      [
+        "read",
+        "book"
+      ],
+      [
+        "submit",
+        "stale"
+      ],
+      [
+        "read",
+        "book"
+      ],
+      [
+        "submit",
+        "result"
+      ]
+    ],
+    "result": {
+      "kind": "result",
+      "done": true,
+      "remaining": 0,
+      "reward": 1,
+      "reason": "matched",
+      "metrics": {
+        "json_schema": 1,
+        "versions": 1,
+        "conserved": 1,
+        "equals": 1
+      }
+    }
+  },
+  "malformed_or_interrupted": 6
+}

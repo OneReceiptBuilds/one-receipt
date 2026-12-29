@@ -1,0 +1,51 @@
+{
+  "distinct_briefs": 290,
+  "episodes": 2400,
+  "lines": {
+    "both": 69,
+    "purchasing": 349,
+    "receiving": 82,
+    "review": 200
+  },
+  "passes": {
+    "revision": {
+      "careful": 100,
+      "cheat": 0,
+      "guess": 0,
+      "header": 0,
+      "idle": 0,
+      "paper": 0,
+      "reuse": 0,
+      "stale": 0
+    },
+    "shared": {
+      "careful": 100,
+      "cheat": 0,
+      "guess": 0,
+      "header": 0,
+      "idle": 0,
+      "paper": 0,
+      "reuse": 0,
+      "stale": 100
+    },
+    "single": {
+      "careful": 100,
+      "cheat": 0,
+      "guess": 0,
+      "header": 82,
+      "idle": 0,
+      "paper": 0,
+      "reuse": 100,
+      "stale": 100
+    }
+  },
+  "range": [
+    41001,
+    41100
+  ],
+  "sha256": "c92c4834998c07a2a4aa40fedd26d9ce7a7c8472d467a4567bc1701adec6ca45",
+  "updates": {
+    "receipt": 49,
+    "return": 51
+  }
+}

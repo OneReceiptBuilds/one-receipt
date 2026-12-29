@@ -1,0 +1,4158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Un albarán · One receipt</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#132d36;--muted:#51656a;--brand:#0c644e;--accent:#b83816;--paper:#fffefa;--border:#cecec2;--line:#ddded5;color:var(--ink);background:#f0efe8;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,ol,ul,pre{margin:0}
+.frame{max-width:1120px;padding-inline:clamp(14px,4vw,48px);margin:auto}
+header{background:#102e36;color:white;border-bottom:4px solid #85d9b8}
+.bar,.brand,.configure,form,.row,.case,.segments,.legend,.legend span,.method,.checks,.events li,.outcome>div{display:flex;align-items:center}
+.bar,.configure,.row,.method,.outcome>div{justify-content:space-between}
+.bar{padding-block:15px}
+.brand{gap:14px}
+h1{font-size:clamp(21px,2.1vw,27px);line-height:1.04;font-weight:770;letter-spacing:-.04em}
+.brand p{font-size:13px;color:#b1d6cb;margin-top:3px}
+h2{font-size:clamp(21px,2vw,26px);font-weight:750;line-height:1.22;letter-spacing:-.03em}
+h3{font-size:16px}
+button,input{color:inherit;font:inherit;font-weight:650;font-size:15px;border:1px solid #8e9d9a;border-radius:6px;min-height:44px;background:var(--paper);padding:8px 14px;cursor:pointer}
+input{cursor:text;font-family:monospace;font-size:16px;min-width:0;width:8.1em;background:white}
+button:hover{background:#e8f4ec}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #bf5b15;outline-offset:3px}
+#lang{color:white;background:#143d47;border-color:#96aea8}
+#lang:hover{background:#265762}
+.configure{align-items:flex-end;gap:14px;flex-wrap:wrap;padding:26px 0}
+#testLabel,label,.identity,.checks span{display:block;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+label,#testLabel{margin-bottom:6px}
+.segments button,.case>*{border-radius:0}
+.segments button+button{border-left:0}
+.segments button:first-child,.case>*:first-child{border-radius:6px 0 0 6px}
+.segments button:last-child,.case>*:last-child{border-radius:0 6px 6px 0}
+.segments button[aria-pressed=true],#apply,#save{background:var(--ink);color:white;border-color:var(--ink)}
+#apply:hover,#save:hover{background:var(--brand)}
+form{align-items:end;gap:10px}
+#next{background:transparent}
+#next:hover{background:var(--paper)}
+#warn:not(:empty){padding:12px 0 18px;font-weight:600;color:var(--accent)}
+input[aria-invalid=true]{border:2px solid var(--accent)}
+#workspace{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);align-items:start;gap:clamp(24px,4vw,52px)}
+.sheet{background:var(--paper);box-shadow:0 2px 6px #19323712;border:1px solid #d2d3cb;padding:clamp(16px,3vw,32px);border-top:5px solid var(--ink)}
+.identity{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;padding-bottom:14px;border-bottom:1px dashed #b6beba}
+code,pre{font:500 13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}
+.sheet h2{margin:17px 0 8px;max-width:23ch;font-size:clamp(25px,3vw,34px);line-height:1.1;letter-spacing:-.044em}
+.intro,.note,.compare p,.aside p,#help p,footer p{font-size:15px;color:var(--muted)}
+.revision{font-size:14px;border-left:3px solid #b46518;margin-top:16px;padding:8px 11px;background:#fff2d6;color:#64420d;overflow-wrap:anywhere}
+.revision strong,.revision span{display:block}
+.legend{gap:16px;flex-wrap:wrap;margin:18px 0 8px;color:var(--muted);font-size:13px}
+.legend span{gap:6px}
+i{display:inline-block;width:14px;background:#198260;height:14px;border:1px solid #147254;border-radius:2px}
+.gap{background:repeating-linear-gradient(130deg,#fff1e9 0 4px,#dc744d 4px 6px);border:1px solid #c7562a}
+.line{border-top:1px solid var(--line);padding:13px 0 6px}
+.row{flex-wrap:wrap;gap:5px 10px}
+.row strong span{color:var(--muted);font-weight:500;font-size:.88em}
+.stripe{margin:7px 0 5px}
+.stripe b{font-size:14px}
+.units{display:flex;gap:4px;flex:1;min-width:90px;max-width:81%}
+.units i{height:17px;flex:1;max-width:41px}
+.last{font-size:14px}
+.last span:first-child{font-weight:650}
+.note{font-size:13px;border-top:1px dashed #b6beba;padding-top:12px}
+summary{cursor:pointer;color:var(--brand);font-weight:680;min-height:40px;padding:9px 0;width:fit-content}
+summary:hover{text-decoration:underline}
+details p,.line summary{font-size:14px}
+details p{margin-bottom:8px}
+.compare{padding:9px 0}
+.compare p{margin:8px 0 14px}
+.method{width:100%;margin-bottom:7px;gap:8px;min-height:53px;text-align:left;background:transparent;border:1px solid #c7cbc1}
+.method[aria-pressed=true]{background:var(--paper);border:1px solid var(--brand);box-shadow:inset 4px 0 var(--brand)}
+.pass,.fail,.skip{display:inline-block;border-radius:4px;font-size:13px;letter-spacing:.005em;padding:3px 8px;white-space:nowrap}
+.pass{color:#07573c;background:#d7f0e2}
+.fail,.diff{color:var(--accent)}
+.fail{background:#fbe2d9;color:#9c3112}
+.skip{color:#47595e;background:#eeefea}
+.log{margin:28px 0 10px;background:var(--paper);padding:clamp(16px,3vw,32px);border-top:3px solid var(--brand);scroll-margin-top:12px}
+.stamp{font-size:19px;border:1px solid currentColor}
+.reason{margin:8px 0 16px}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-block:1px solid var(--line);padding:16px 0;margin-bottom:20px}
+.checks span{margin-bottom:6px}
+.trail{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
+.aside{padding:0 0 0 24px;border-left:1px solid var(--line)}
+#save{margin:16px 0 5px}
+pre{max-height:300px;overflow:auto;background:#edf0e9;padding:14px}
+ol,ul{list-style:none;padding:0}
+ol>li{display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;font-size:14px;margin-top:14px;align-items:start}
+.step{font-size:13px;text-align:center;border-radius:50%;height:26px;width:26px;line-height:24px;border:1px solid var(--brand);color:var(--brand);font-weight:bold}
+.events li,.outcome>div{gap:10px;padding-block:5px;border-bottom:1px solid var(--line);font-size:13px}
+.events li span{flex:1}
+.events small{display:block;color:var(--muted);font-size:12px}
+.outcome>div{flex-wrap:wrap}
+.outcome span{overflow-wrap:anywhere}
+.step+div>code{display:block;margin-block:8px}
+small,.ignored{color:var(--muted)}
+#help{padding:8px 0 16px}
+#help p{max-width:74ch}
+footer{padding:18px 0 30px;border-top:1px solid var(--border)}
+footer p,footer summary{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:850px){#workspace{gap:22px;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}.configure{padding-block:17px}button{padding-inline:10px}.method{font-size:14px}}
+@media(max-width:690px){#workspace,.trail{display:block}.compare{padding:23px 0 0}.bar{padding-block:12px}.segments button{flex:1 1 auto;padding-inline:7px;font-size:14px}.configure>*,form>div,.case input{width:100%}form>div{flex:1;min-width:0}form button{white-space:nowrap}.segments button{min-height:49px}.segments{align-items:stretch}.checks{grid-template-columns:1fr 1fr}.aside{margin-top:18px;padding:16px 0 0;border:0;border-top:1px solid var(--line)}.method{min-height:46px}.log{margin-top:19px}.compare p,.reason,.intro{font-size:14px}.identity{font-size:11px}.row strong{font-size:15px}.line{padding-bottom:1px}}
+@media(max-width:355px){.frame{padding-inline:10px}.sheet,.log{padding-inline:13px}.segments button{font-size:13px}.method{padding-inline:9px;min-height:48px}.row,.last{font-size:13px}#next,#apply{font-size:14px;padding-inline:8px}.legend{gap:9px;font-size:12px}.brand{gap:8px}.checks span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="frame bar">
+  <div class="brand"><svg width="35" height="38" viewBox="0 0 35 38" aria-hidden="true"><path fill="none" stroke="#92e2b9" stroke-width="2.5" d="M2 32V3h24v30l-6-3-5 3-6-3-6 3M7 10h13M7 16h9"/><path d="M16 21l5 5L34 12" fill="none" stroke="#fff" stroke-width="3.3"/></svg><div><h1 id="brand">Un albarán</h1><p id="subtitle"></p></div></div>
+  <div><button id="lang" type="button" aria-label="English">EN</button></div>
+</div>
+</header>
+<main class="frame">
+  <section class="configure">
+    <div><h2 id="testLabel"></h2><div class="segments" role="group" aria-labelledby="testLabel">
+      <button type="button" data-level="single"></button>
+      <button type="button" data-level="shared"></button>
+      <button type="button" data-level="revision"></button>
+    </div></div>
+    <form id="choose" novalidate>
+      <div><label for="seed" id="seedLabel"></label>
+        <div class="case"><input name="seed" id="seed" type="text" inputmode="numeric" autocomplete="off" value="7" maxlength="12" aria-describedby="warn"><button id="apply" type="submit"></button></div>
+      </div>
+      <button id="next" type="button"></button>
+    </form>
+  </section>
+  <div id="warn" role="alert"></div>
+  <p id="status" class="sr" role="status"></p>
+  <section id="workspace">
+    <article id="receipt" class="sheet"></article>
+    <section class="compare" aria-labelledby="compareTitle"><h2 id="compareTitle"></h2><p id="compareText"></p><div id="modes"></div></section>
+  </section>
+  <section id="evidence" class="log"></section>
+  <section id="help"></section>
+  <noscript>Activa JavaScript para ejecutar la prueba local. Enable JavaScript for this offline demo.</noscript>
+  <footer>
+    <p id="footer"></p>
+    <details><summary>Agent Learning Kit · Apache 2.0</summary><pre>Agent Learning Kit TypeScript SDK
+Copyright 2026 Future AGI
+
+This package is part of Agent Learning Kit and is licensed under the Apache
+License, Version 2.0. See the LICENSE file for the full license text.
+
+Includes a bundled subset of the local SDK. Original source https://github.com/future-agi/agent-learning-kit
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+</pre></details>
+  </footer>
+</main>
+<script>(function () {
+  'use strict';
+
+  // Synthetic order book. Counts are indivisible and prices are integer euro cents.
+  // Only the referee imports this file. Agents receive the public brief, then observations.
+  const LEVELS = ['single', 'shared', 'revision'];
+
+  function sampler(seed) {
+    let state = seed >>> 0;
+    const next = () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      let x = state;
+      x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+      x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+      return (x ^ (x >>> 16)) >>> 0;
+    };
+    return {
+      integer(low, high) { return low + next() % (high - low + 1); },
+      shuffle(a) {
+        for (let i = a.length - 1; i > 0; --i) {
+          const j = next() % (i + 1);
+          [a[i],a[j]] = [a[j],a[i]];
+        }
+        return a;
+      }
+    };
+  }
+
+  function makeCase(level, seed) {
+    if (!LEVELS.includes(level) || !Number.isInteger(seed) || seed < 1 || seed > 0xffffffff)
+      throw new RangeError('Expected single, shared or revision and a nonzero uint32 seed');
+    const {integer, shuffle} = sampler(seed);
+    const number = () => integer(100,999);
+    const order = 'PO-' + number(), vendor = 'V-' + number();
+    const ids = shuffle(Array.from({length:23},(_,i) => i + integer(10,30)*100));
+    const tag = p => p + '-' + ids.pop();
+    const skuA = tag('K'), skuB = tag('K');
+    const x = integer(3,9), y = integer(3,8);
+    const baseA = integer(175,10600), baseB = integer(500,7500);
+    const variance = integer(2,67)*(integer(0,1)?1:-1);
+    const items = [{sku:skuA, unitCents:baseA}];
+    const invoices = [], books = {};
+    const addClaim = (sku, quantity, unitCents) => {
+      invoices.push({id:tag('I'), priority:invoices.length+1, sku, quantity, unitCents});
+    };
+    const makeBook = sku => (books[sku] = {sku, version:1, events:[]});
+    let seq = integer(21,51);
+    const item = (sku,kind,lot,quantity,changes={}) =>
+      ({seq:++seq, order, vendor, sku, kind, lot, quantity, ...changes});
+    const first = makeBook(skuA), a1 = tag('R'), a2 = tag('R');
+    let update = null;
+    if (level === 'single') {
+      // All single cases are fully received. Price may differ.
+      addClaim(skuA,x,baseA+(integer(0,4) === 0 ? variance : 0));
+      first.events.push(item(skuA,'receipt',a1,x+integer(0,2)));
+      first.events.push(item(skuA,'notice',tag('N'),integer(1,6)));
+    } else {
+      items.push({sku:skuB,unitCents:baseB});
+      const second = makeBook(skuB);
+      addClaim(skuA,x,baseA+variance);
+      addClaim(skuA,y,baseA);
+      addClaim(skuB,x,baseB-variance);
+      // One claim must span two receipts. The other cannot reuse those units.
+      const short = integer(1, y - 1), keep = integer(1,x-1);
+      const used = integer(1,3), returned = integer(1,3);
+      first.events.push(item(skuA,'receipt',tag('R'),x+y,{vendor:vendor+'X'}));
+      first.events.push(item(skuA,'receipt',a1,keep+used));
+      first.events.push(item(skuA,'reserve',a1,used));
+      first.events.push(item(skuA,'notice',tag('N'),short));
+      first.events.push(item(skuA,'receipt',a2,x-keep+y-short+returned));
+      first.events.push(item(skuA,'return',a2,returned));
+      second.events.push(item(skuB,'receipt',tag('R'),x,{order:order+'X'}));
+      second.events.push(item(skuB,'receipt',tag('R'),x));
+      if (level === 'revision') {
+        // The update reaches the reviewer at commit time, never in the initial brief.
+        update = integer(0,1) ? item(skuA,'receipt',tag('R'),short)
+                              : item(skuA,'return',a2,integer(1,Math.min(3,y-short)));
+      }
+    }
+    if (level !== 'single' && integer(0,1)===1) {
+      // Sometimes the under-delivered item ALSO needs a price review.
+      invoices[0].unitCents=baseA;
+      invoices[1].unitCents=baseA+variance;
+      invoices[2].quantity=y;
+      for(const entry of books[skuB].events)entry.quantity=y;
+    }
+    for (const book of Object.values(books)) shuffle(book.events);
+    return {
+      brief:{order,vendor,items:shuffle(items),invoices:shuffle(invoices),budget:items.length + 3},
+      books, update
+    };
+  }
+
+  // Referee only. Intersect demand and stock intervals on the same integer line.
+  // The policy uses a mutable FIFO queue instead. Neither decides to pay anyone.
+  function expected(brief, books) {
+    const rows = [], versions = [];
+    for (const product of brief.items) {
+      const {sku,unitCents} = product, book = books[sku];
+      versions.push({sku,version:book.version});
+      const visible = book.events.filter(e => e.sku===sku && e.vendor===brief.vendor && e.order===brief.order);
+      const events = visible.filter(e=>e.kind==='receipt').sort((a,b)=>a.seq-b.seq);
+      let offset = 0;
+      const intervals = events.map(e => {
+        const withheld = visible.filter(x=>x.lot===e.lot && ['return','reserve'].includes(x.kind))
+          .reduce((n,x)=>n+x.quantity,0);
+        if (withheld>e.quantity) throw Error('Invalid synthetic receipt');
+        const begin = offset;
+        offset += e.quantity - withheld;
+        return {id:e.lot,begin,end:offset};
+      });
+      for (const line of brief.invoices.filter(x=>x.sku===sku)) {
+        const start = brief.invoices.reduce((n,x)=>n+(x.sku===sku && x.priority<line.priority ? x.quantity : 0),0);
+        const stop = start + line.quantity;
+        const allocations = intervals.map(r=>({
+          lot:r.id, quantity:Math.min(r.end,stop)-Math.max(r.begin,start)
+        })).filter(x=>x.quantity>0);
+        const missing = Math.max(0,stop-Math.max(offset,start));
+        const deltaCents = (line.unitCents-unitCents)*line.quantity;
+        const route = missing ? (deltaCents ? 'both' : 'receiving') : (deltaCents ? 'purchasing' : 'review');
+        rows.push({invoice:line.id,allocations,missing,deltaCents,route});
+      }
+    }
+    return {versions,rows};
+  }
+
+  // A second independent conservation check evaluates invariants of any proposal.
+  function conserved(brief,books,rows) {
+    if (new Set(rows.map(r=>r.invoice)).size!==rows.length || rows.length!==brief.invoices.length) return false;
+    const balances=new Map();
+    for(const item of brief.items){
+      for(const entry of books[item.sku].events) {
+        if(entry.vendor!==brief.vendor || entry.order!==brief.order || entry.sku!==item.sku || entry.kind==='notice') continue;
+        const key=item.sku+'/'+entry.lot;
+        const delta=(entry.kind==='receipt' ? 1 : -1)*entry.quantity;
+        balances.set(key,(balances.get(key)??0)+delta);
+      }
+    }
+    for(const row of rows) {
+      const item=brief.invoices.find(x=>x.id===row.invoice);
+      if(!item||new Set(row.allocations.map(r=>r.lot)).size!==row.allocations.length) return false;
+      let used=0;
+      for(const a of row.allocations) {
+        const key=item.sku+'/'+a.lot, left=balances.get(key)??0;
+        if(a.quantity>left || !Number.isSafeInteger(a.quantity) || a.quantity<1) return false;
+        used+=a.quantity;
+        balances.set(key,left-a.quantity);
+      }
+      if(!Number.isSafeInteger(row.missing)||row.missing<0||row.missing+used!==item.quantity) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Execution mode definitions and utilities for local/cloud routing.
+   * Aligned with Python SDK's fi.evals.local.execution_mode module.
+   */
+  /**
+   * Execution mode for evaluation routing
+   */
+  var ExecutionMode;
+  (function (ExecutionMode) {
+      ExecutionMode["LOCAL"] = "local";
+      ExecutionMode["CLOUD"] = "cloud";
+      ExecutionMode["HYBRID"] = "hybrid";
+  })(ExecutionMode || (ExecutionMode = {}));
+  /**
+   * Metrics that can run locally without API calls.
+   * These are heuristic metrics that don't require LLM inference.
+   */
+  const LOCAL_CAPABLE_METRICS = new Set([
+      // String metrics
+      "regex",
+      "contains",
+      "contains_all",
+      "contains_any",
+      "contains_none",
+      "one_line",
+      "equals",
+      "starts_with",
+      "ends_with",
+      "length_less_than",
+      "length_greater_than",
+      "length_between",
+      // JSON metrics
+      "contains_json",
+      "is_json",
+      "json_schema",
+      // Similarity metrics
+      "bleu_score",
+      "rouge_score",
+      "recall_score",
+      "levenshtein_similarity",
+      "numeric_similarity",
+      "embedding_similarity",
+      "semantic_list_contains",
+      // RAG metrics (heuristic implementations)
+      "context_precision",
+      "context_recall",
+      "faithfulness",
+      "groundedness",
+      "answer_relevance",
+      "context_relevance",
+      "context_utilization",
+      // Code security metrics (static analysis)
+      "sql_injection",
+      "no_sql_injection",
+      "xss_detection",
+      "no_xss",
+      "secrets_detection",
+      "no_secrets",
+      "no_hardcoded_secrets",
+      "code_security_scan",
+      "all_security_checks",
+      // Hallucination detection (heuristic implementation)
+      "hallucination_detection",
+      "detect_hallucination",
+      "no_hallucination",
+  ]);
+  /**
+   * Check if a metric can run locally (heuristic only)
+   * @param metricName - The name of the metric
+   * @returns true if the metric can run locally without any LLM
+   */
+  function canRunLocally(metricName) {
+      return LOCAL_CAPABLE_METRICS.has(metricName.toLowerCase());
+  }
+
+  /**
+   * Type definitions for AutoEval pipeline.
+   * @module local/autoeval/types
+   */
+  // Shared internal C5 boundary. Never trust Object.isFrozen on caller objects:
+  // only records produced here may bypass capture. Own non-enumerable fields are
+  // included, so a supplied false verdict cannot disappear during a spread.
+  const boundaryRecords = new WeakSet();
+  // Retain the original container kind without inspecting caller objects again.
+  const iterableCaptures = new WeakSet();
+  // Records whose graph holds scanner callbacks. Only callback-allowed captures may
+  // reuse them; a data-only capture re-captures and rejects the callbacks by type,
+  // without calling them.
+  const callbackRecords = new WeakSet();
+  // Keep trusted reasons private: escaped errors and their diagnostics are mutable.
+  // Identity lookups never inspect a rejected value's prototype or properties.
+  const boundaryErrors = new WeakMap();
+  class BoundaryError extends Error {
+  }
+  function createBoundaryError(code) {
+      const error = new BoundaryError(code);
+      // The escaped error exposes its constructor; only this private factory may
+      // register a reason, not a caller invoking that constructor themselves.
+      boundaryErrors.set(error, code);
+      return error;
+  }
+  // Internal only: not re-exported by the public entry points.
+  function isIterableCapture(value) {
+      return typeof value === 'object' && value !== null && iterableCaptures.has(value);
+  }
+  function snapshotBoundary(value, code, allowCallbacks = false) {
+      const active = new Set();
+      const copies = new Map();
+      const capture = (source, depth, reason) => {
+          try {
+              if (source === null || source === undefined || typeof source === 'string' ||
+                  typeof source === 'boolean' || typeof source === 'number')
+                  return source;
+              // Only scanner callbacks are opaque capabilities; their return values
+              // cross a separate data boundary. They are never interpreted as data.
+              if (allowCallbacks && typeof source === 'function')
+                  return source;
+              if (typeof source !== 'object' || depth > 64 || active.has(source))
+                  throw createBoundaryError(reason);
+              if (boundaryRecords.has(source) || (allowCallbacks && callbackRecords.has(source)))
+                  return source;
+              if (copies.has(source))
+                  return copies.get(source);
+              active.add(source);
+              let owned;
+              let isNonArrayIterable = false;
+              if (Array.isArray(source)) {
+                  // Array slots, not a caller-supplied iterator, define the evidence.
+                  // Read length once, including for array proxies, without coercion.
+                  const length = source.length;
+                  if (typeof length !== 'number' || !Number.isSafeInteger(length) ||
+                      length < 0 || length > 0xffffffff)
+                      throw createBoundaryError(reason);
+                  owned = new Array(length);
+                  for (let index = 0; index < length; index++) {
+                      // Densify holes to undefined so downstream every/map/some
+                      // cannot skip missing evidence or use an inherited slot.
+                      const member = Object.prototype.hasOwnProperty.call(source, index) ? source[index] : undefined;
+                      owned[index] = capture(member, depth + 1, reason);
+                  }
+              }
+              else {
+                  const iterator = source[Symbol.iterator];
+                  if (iterator !== undefined) {
+                      if (typeof iterator !== 'function')
+                          throw createBoundaryError(reason);
+                      // Deliberately supported non-array iterables keep their contract.
+                      // Read their iterator property once and capture each yield once.
+                      owned = Array.from({ [Symbol.iterator]: () => iterator.call(source) }, item => capture(item, depth + 1, reason));
+                      isNonArrayIterable = true;
+                  }
+                  else {
+                      const proto = Object.getPrototypeOf(source);
+                      if (proto !== Object.prototype && proto !== null)
+                          throw createBoundaryError(reason);
+                      owned = Object.create(null);
+                      for (const key of Object.getOwnPropertyNames(source)) {
+                          const fieldReason = key === 'customPatterns' ? 'INVALID_SECURITY_PATTERN' : reason;
+                          let member;
+                          try {
+                              member = source[key];
+                          }
+                          catch {
+                              throw createBoundaryError(fieldReason);
+                          }
+                          owned[key] = capture(member, depth + 1, fieldReason);
+                      }
+                  }
+              }
+              active.delete(source);
+              Object.freeze(owned);
+              if (isNonArrayIterable)
+                  iterableCaptures.add(owned);
+              copies.set(source, owned);
+              const members = Array.isArray(owned) ? owned : Object.values(owned);
+              const bearsCallbacks = members.some(member => typeof member === 'function' ||
+                  (typeof member === 'object' && member !== null && callbackRecords.has(member)));
+              (bearsCallbacks ? callbackRecords : boundaryRecords).add(owned);
+              return owned;
+          }
+          catch (error) {
+              const trustedReason = typeof error === 'object' && error !== null
+                  ? boundaryErrors.get(error) : undefined;
+              // Preserve nested reasons, but never re-emit a caller-retained instance.
+              throw createBoundaryError(trustedReason ?? reason);
+          }
+      };
+      return capture(value, 0, code);
+  }
+
+  /**
+   * String-based heuristic metrics for local evaluation.
+   * Aligned with Python SDK's fi.evals.local.metrics.string module.
+   */
+  const invalid$1 = () => ({ score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' });
+  const noEvidence = () => ({ score: 0, passed: false, reason: 'NO_EVIDENCE' });
+  const hasText$1 = (value) => typeof value === 'string' && value.trim().length > 0;
+  // Called only after capture: nonarray objects here are SDK-owned plain records.
+  function validConfig(config) {
+      return !!config && typeof config === 'object' && !Array.isArray(config) &&
+          (config.caseSensitive === undefined || typeof config.caseSensitive === 'boolean');
+  }
+  function validLength(value) {
+      return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+  }
+  function verdict$1(passed, passCode, failCode, score = passed ? 1 : 0) {
+      return { score, passed, reason: passed ? passCode : failCode };
+  }
+  // A required but empty keyword set is no validation evidence, not vacuous success.
+  function keywordEvidence(config) {
+      if (!Array.isArray(config.keywords) || config.keywords.some((value) => typeof value !== 'string'))
+          return invalid$1();
+      if (config.keywords.length === 0 || config.keywords.some((value) => !hasText$1(value)))
+          return noEvidence();
+      return undefined;
+  }
+  /** Check if text matches a regex pattern. */
+  function regex(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config))
+          return invalid$1();
+      // Preserve the existing missing-pattern exception for a genuine record.
+      // Malformed containers and caller accessor failures still return invalid.
+      if (config.pattern === undefined || config.pattern === '')
+          throw new Error('Regex pattern is required');
+      if (!hasText$1(config.pattern) || (config.flags !== undefined && typeof config.flags !== 'string'))
+          return invalid$1();
+      if (!hasText$1(response))
+          return noEvidence();
+      try {
+          const pattern = new RegExp(config.pattern, config.flags === undefined ? '' : config.flags);
+          return verdict$1(pattern.test(response), 'REGEX_MATCH', 'REGEX_MISMATCH');
+      }
+      catch {
+          return invalid$1();
+      }
+  }
+  /** Check if text contains a keyword. */
+  function contains(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || typeof config.keyword !== 'string')
+          return invalid$1();
+      if (!hasText$1(response) || !hasText$1(config.keyword))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const keyword = config.caseSensitive ? config.keyword : config.keyword.toLowerCase();
+      return verdict$1(text.includes(keyword), 'KEYWORD_FOUND', 'KEYWORD_MISSING');
+  }
+  /** Check if text contains all specified keywords. */
+  function containsAll(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config))
+          return invalid$1();
+      const failure = keywordEvidence(config);
+      if (failure)
+          return failure;
+      if (!hasText$1(response))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const keywords = config.keywords.map(k => config.caseSensitive ? k : k.toLowerCase());
+      const found = keywords.filter(k => text.includes(k));
+      return verdict$1(found.length === keywords.length, 'ALL_KEYWORDS_FOUND', 'KEYWORDS_MISSING', found.length / keywords.length);
+  }
+  /** Check if text contains any of the specified keywords. */
+  function containsAny(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config))
+          return invalid$1();
+      const failure = keywordEvidence(config);
+      if (failure)
+          return failure;
+      if (!hasText$1(response))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const keywords = config.keywords.map(k => config.caseSensitive ? k : k.toLowerCase());
+      return verdict$1(keywords.some(k => text.includes(k)), 'KEYWORD_FOUND', 'KEYWORDS_MISSING');
+  }
+  /** Check if text contains none of the specified keywords. */
+  function containsNone(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config))
+          return invalid$1();
+      const failure = keywordEvidence(config);
+      if (failure)
+          return failure;
+      if (!hasText$1(response))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const keywords = config.keywords.map(k => config.caseSensitive ? k : k.toLowerCase());
+      return verdict$1(!keywords.some(k => text.includes(k)), 'FORBIDDEN_KEYWORDS_ABSENT', 'FORBIDDEN_KEYWORD_FOUND');
+  }
+  /** Check if text is a single line (no newlines). */
+  function oneLine(response) {
+      // Primitive-only entry: reject objects without invoking caller methods.
+      if (!hasText$1(response))
+          return noEvidence();
+      return verdict$1(!response.includes('\n'), 'SINGLE_LINE', 'MULTIPLE_LINES');
+  }
+  /** Check if text equals expected value. */
+  function equals(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || typeof config.expected !== 'string' ||
+          (config.trim !== undefined && typeof config.trim !== 'boolean'))
+          return invalid$1();
+      if (!hasText$1(response) || !hasText$1(config.expected))
+          return noEvidence();
+      let actual = config.trim !== false ? response.trim() : response;
+      let expected = config.trim !== false ? config.expected.trim() : config.expected;
+      if (!config.caseSensitive) {
+          actual = actual.toLowerCase();
+          expected = expected.toLowerCase();
+      }
+      return verdict$1(actual === expected, 'EQUAL', 'NOT_EQUAL');
+  }
+  /** Check if text starts with a prefix. */
+  function startsWith(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || typeof config.prefix !== 'string')
+          return invalid$1();
+      if (!hasText$1(response) || !hasText$1(config.prefix))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const prefix = config.caseSensitive ? config.prefix : config.prefix.toLowerCase();
+      return verdict$1(text.startsWith(prefix), 'PREFIX_MATCH', 'PREFIX_MISMATCH');
+  }
+  /** Check if text ends with a suffix. */
+  function endsWith(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || typeof config.suffix !== 'string')
+          return invalid$1();
+      if (!hasText$1(response) || !hasText$1(config.suffix))
+          return noEvidence();
+      const text = config.caseSensitive ? response : response.toLowerCase();
+      const suffix = config.caseSensitive ? config.suffix : config.suffix.toLowerCase();
+      return verdict$1(text.endsWith(suffix), 'SUFFIX_MATCH', 'SUFFIX_MISMATCH');
+  }
+  /** Check if text length is less than a threshold. */
+  function lengthLessThan(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || !validLength(config.maxLength))
+          return invalid$1();
+      if (!hasText$1(response))
+          return noEvidence();
+      return verdict$1(response.length < config.maxLength, 'LENGTH_VALID', 'LENGTH_INVALID');
+  }
+  /** Check if text length is greater than a threshold. */
+  function lengthGreaterThan(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || !validLength(config.minLength))
+          return invalid$1();
+      if (!hasText$1(response))
+          return noEvidence();
+      return verdict$1(response.length > config.minLength, 'LENGTH_VALID', 'LENGTH_INVALID');
+  }
+  /** Check if text length is between min and max. */
+  function lengthBetween(response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return invalid$1();
+      }
+      if (!validConfig(config) || !validLength(config.minLength) || !validLength(config.maxLength) ||
+          config.minLength > config.maxLength)
+          return invalid$1();
+      if (!hasText$1(response))
+          return noEvidence();
+      return verdict$1(response.length >= config.minLength && response.length <= config.maxLength, 'LENGTH_VALID', 'LENGTH_INVALID');
+  }
+
+  /**
+   * JSON-based heuristic metrics for local evaluation.
+   * Aligned with Python SDK's fi.evals.local.metrics.json module.
+   */
+  /**
+   * Check if the response contains valid JSON
+   */
+  function containsJson(response) {
+      if (typeof response !== 'string')
+          return { score: 0, passed: false, reason: 'JSON_INVALID' };
+      // Try to find JSON in the response
+      const jsonPatterns = [
+          /```json\s*([\s\S]*?)\s*```/, // Markdown code block
+          /```\s*([\s\S]*?)\s*```/, // Generic code block
+          /(\{[\s\S]*\})/, // Object
+          /(\[[\s\S]*\])/ // Array
+      ];
+      for (const pattern of jsonPatterns) {
+          const match = response.match(pattern);
+          if (match) {
+              try {
+                  JSON.parse(match[1]);
+                  return {
+                      score: 1.0,
+                      passed: true,
+                      reason: 'Response contains valid JSON'
+                  };
+              }
+              catch {
+                  // Continue trying other patterns
+              }
+          }
+      }
+      // Try parsing the entire response
+      try {
+          JSON.parse(response);
+          return {
+              score: 1.0,
+              passed: true,
+              reason: 'Response is valid JSON'
+          };
+      }
+      catch {
+          return {
+              score: 0.0,
+              passed: false,
+              reason: 'Response does not contain valid JSON'
+          };
+      }
+  }
+  /**
+   * Check if the response is valid JSON
+   */
+  function isJson(response) {
+      if (typeof response !== 'string')
+          return { score: 0, passed: false, reason: 'JSON_INVALID' };
+      try {
+          JSON.parse(response.trim());
+          return {
+              score: 1.0,
+              passed: true,
+              reason: 'Response is valid JSON'
+          };
+      }
+      catch (e) {
+          return {
+              score: 0.0,
+              passed: false,
+              reason: 'JSON_INVALID'
+          };
+      }
+  }
+  /**
+   * Validate JSON against the supported, fail-closed schema subset.
+   * Supports type, required, properties, additionalProperties (boolean), items,
+   * min/maxItems, min/maxLength, pattern, primitive enum, minimum and maximum.
+   * Nested boolean schemas are supported; a missing, true or empty root is no
+   * validation evidence. Unsupported keywords, malformed schemas, cycles and
+   * depth > 64 are rejected even in properties absent from the response.
+   */
+  function jsonSchema(response, config) {
+      try {
+          config = snapshotBoundary(config, 'SCHEMA_UNSUPPORTED');
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'SCHEMA_UNSUPPORTED' };
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      if (typeof response !== 'string')
+          return { score: 0, passed: false, reason: 'JSON_INVALID' };
+      // Parse the response
+      let parsed;
+      try {
+          parsed = JSON.parse(response.trim());
+      }
+      catch (e) {
+          return {
+              score: 0.0,
+              passed: false,
+              reason: 'JSON_INVALID'
+          };
+      }
+      let schema;
+      try {
+          schema = snapshotSchema(config?.schema);
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'SCHEMA_UNSUPPORTED' };
+      }
+      if (schema === undefined || schema === null || schema === true ||
+          (typeof schema === 'object' && !Array.isArray(schema) && Object.keys(schema).length === 0)) {
+          return { score: 0, passed: false, reason: 'SCHEMA_MISSING' };
+      }
+      if (!supportedSchema(schema))
+          return { score: 0, passed: false, reason: 'SCHEMA_UNSUPPORTED' };
+      const errors = validateAgainstSchema(parsed, schema, '');
+      if (errors.length === 0) {
+          return {
+              score: 1.0,
+              passed: true,
+              reason: 'Response matches JSON schema'
+          };
+      }
+      else {
+          return {
+              score: 0.0,
+              passed: false,
+              reason: 'SCHEMA_VALIDATION_FAILED'
+          };
+      }
+  }
+  const SCHEMA_KEYS = new Set(['type', 'required', 'properties', 'additionalProperties', 'items',
+      'minItems', 'maxItems', 'minLength', 'maxLength', 'pattern', 'enum', 'minimum', 'maximum']);
+  const JSON_TYPES = new Set(['object', 'array', 'string', 'number', 'integer', 'boolean', 'null']);
+  // Own a single snapshot before validation; getters/iterators cannot change the
+  // schema between the supported-subset check and the actual comparison.
+  function snapshotSchema(value) {
+      return snapshotBoundary(value, 'SCHEMA_UNSUPPORTED');
+  }
+  function supportedSchema(schema, depth = 0, ancestors = new Set()) {
+      if (typeof schema === 'boolean')
+          return true;
+      if (!schema || typeof schema !== 'object' || Array.isArray(schema) || depth > 64 || ancestors.has(schema))
+          return false;
+      if (Object.keys(schema).some(key => !SCHEMA_KEYS.has(key)))
+          return false;
+      if (schema.type !== undefined) {
+          const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+          if (types.length === 0 || types.some((type) => typeof type !== 'string' || !JSON_TYPES.has(type)))
+              return false;
+      }
+      if (schema.required !== undefined && (!Array.isArray(schema.required) || schema.required.some((key) => typeof key !== 'string')))
+          return false;
+      if (schema.additionalProperties !== undefined && typeof schema.additionalProperties !== 'boolean')
+          return false;
+      for (const key of ['minItems', 'maxItems', 'minLength', 'maxLength']) {
+          if (schema[key] !== undefined && (!Number.isSafeInteger(schema[key]) || schema[key] < 0))
+              return false;
+      }
+      for (const key of ['minimum', 'maximum']) {
+          if (schema[key] !== undefined && (typeof schema[key] !== 'number' || !Number.isFinite(schema[key])))
+              return false;
+      }
+      if (schema.enum !== undefined && (!Array.isArray(schema.enum) || schema.enum.length === 0 ||
+          schema.enum.some((value) => value !== null && typeof value !== 'string' && typeof value !== 'boolean' &&
+              !(typeof value === 'number' && Number.isFinite(value)))))
+          return false;
+      if (schema.pattern !== undefined) {
+          if (typeof schema.pattern !== 'string')
+              return false;
+          try {
+              new RegExp(schema.pattern);
+          }
+          catch {
+              return false;
+          }
+      }
+      const next = new Set(ancestors).add(schema);
+      if (schema.properties !== undefined) {
+          if (!schema.properties || typeof schema.properties !== 'object' || Array.isArray(schema.properties))
+              return false;
+          if (Object.values(schema.properties).some(child => !supportedSchema(child, depth + 1, next)))
+              return false;
+      }
+      return schema.items === undefined || supportedSchema(schema.items, depth + 1, next);
+  }
+  /** Simple validator for the prevalidated subset above. */
+  function validateAgainstSchema(value, schema, path) {
+      const errors = [];
+      if (schema === false)
+          return ['SCHEMA_FALSE'];
+      if (schema === true)
+          return errors;
+      if (schema.enum && !schema.enum.includes(value))
+          errors.push('ENUM_MISMATCH');
+      // Type validation
+      if (schema.type) {
+          const actualType = getJsonType(value);
+          const expectedTypes = Array.isArray(schema.type) ? schema.type : [schema.type];
+          // 'number' type should also accept 'integer' (JSON Schema convention)
+          const typeMatches = expectedTypes.some((t) => {
+              if (t === 'number' && actualType === 'integer')
+                  return true;
+              return t === actualType;
+          });
+          if (!typeMatches) {
+              errors.push(`${path || 'root'}: expected type ${expectedTypes.join('|')}, got ${actualType}`);
+              return errors; // Return early if type doesn't match
+          }
+      }
+      // Object validation
+      if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+          // Required properties
+          if (schema.required && Array.isArray(schema.required)) {
+              for (const prop of schema.required) {
+                  if (!Object.prototype.hasOwnProperty.call(value, prop)) {
+                      errors.push(`${path || 'root'}: missing required property "${prop}"`);
+                  }
+              }
+          }
+          // Property validation
+          if (schema.properties) {
+              for (const [prop, propSchema] of Object.entries(schema.properties)) {
+                  if (Object.prototype.hasOwnProperty.call(value, prop)) {
+                      const propPath = path ? `${path}.${prop}` : prop;
+                      errors.push(...validateAgainstSchema(value[prop], propSchema, propPath));
+                  }
+              }
+          }
+          // Additional properties
+          if (schema.additionalProperties === false) {
+              const allowedProps = new Set(Object.keys(schema.properties || {}));
+              for (const prop of Object.keys(value)) {
+                  if (!allowedProps.has(prop)) {
+                      errors.push(`${path || 'root'}: unexpected property "${prop}"`);
+                  }
+              }
+          }
+      }
+      // Array validation
+      if (Array.isArray(value)) {
+          if (schema.minItems !== undefined && value.length < schema.minItems) {
+              errors.push(`${path || 'root'}: array length ${value.length} is less than minItems ${schema.minItems}`);
+          }
+          if (schema.maxItems !== undefined && value.length > schema.maxItems) {
+              errors.push(`${path || 'root'}: array length ${value.length} is greater than maxItems ${schema.maxItems}`);
+          }
+          if (schema.items !== undefined) {
+              value.forEach((item, index) => {
+                  const itemPath = `${path || 'root'}[${index}]`;
+                  errors.push(...validateAgainstSchema(item, schema.items, itemPath));
+              });
+          }
+      }
+      // String validation
+      if (typeof value === 'string') {
+          if (schema.minLength !== undefined && value.length < schema.minLength) {
+              errors.push(`${path || 'root'}: string length ${value.length} is less than minLength ${schema.minLength}`);
+          }
+          if (schema.maxLength !== undefined && value.length > schema.maxLength) {
+              errors.push(`${path || 'root'}: string length ${value.length} is greater than maxLength ${schema.maxLength}`);
+          }
+          if (schema.pattern) {
+              const regex = new RegExp(schema.pattern);
+              if (!regex.test(value)) {
+                  errors.push(`${path || 'root'}: string does not match pattern "${schema.pattern}"`);
+              }
+          }
+          if (schema.enum && !schema.enum.includes(value)) {
+              errors.push(`${path || 'root'}: value "${value}" is not in enum [${schema.enum.join(', ')}]`);
+          }
+      }
+      // Number validation
+      if (typeof value === 'number') {
+          if (schema.minimum !== undefined && value < schema.minimum) {
+              errors.push(`${path || 'root'}: value ${value} is less than minimum ${schema.minimum}`);
+          }
+          if (schema.maximum !== undefined && value > schema.maximum) {
+              errors.push(`${path || 'root'}: value ${value} is greater than maximum ${schema.maximum}`);
+          }
+      }
+      return errors;
+  }
+  /**
+   * Get JSON Schema type of a value
+   */
+  function getJsonType(value) {
+      if (value === null)
+          return 'null';
+      if (Array.isArray(value))
+          return 'array';
+      if (typeof value === 'number') {
+          return Number.isInteger(value) ? 'integer' : 'number';
+      }
+      return typeof value;
+  }
+
+  /**
+   * Similarity-based heuristic metrics for local evaluation.
+   * Aligned with Python SDK's fi.evals.local.metrics.similarity module.
+   */
+  const incomplete = (reason = 'NO_EVIDENCE') => ({ score: 0, passed: false, reason });
+  const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+  const finite = (value) => typeof value === 'number' && Number.isFinite(value);
+  function snapshot(value) {
+      try {
+          if (value === null || typeof value !== 'object' || typeof value[Symbol.iterator] !== 'function')
+              throw new Error();
+          return Array.from(value);
+      }
+      catch {
+          throw new Error('METRIC_CONFIG_INVALID');
+      }
+  }
+  /**
+   * Sentence BLEU matching Python ALK's NLTK method1 defaults.
+   */
+  function bleuScore(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (Array.isArray(config.reference) && isIterableCapture(config.reference))
+          return incomplete();
+      if (typeof response !== 'string')
+          return incomplete();
+      const references = Array.isArray(config.reference) ? config.reference : [config.reference];
+      if (references.length === 0 || references.some(reference => typeof reference !== 'string'))
+          return incomplete();
+      // Python str.split(): includes U+001C..001F and U+0085, excludes U+FEFF.
+      // Do not use the shared tokenizer: BLEU preserves case and punctuation.
+      const splitTokens = (text) => text
+          .split(/[\x09-\x0d\x1c-\x20\x85\xa0\u{1680}\u{2000}-\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}]+/u)
+          .filter(token => token.length > 0);
+      const responseTokens = splitTokens(response);
+      const referenceTokens = references.map(splitTokens);
+      if (responseTokens.length === 0 || referenceTokens.some(tokens => tokens.length === 0))
+          return incomplete();
+      let weights;
+      try {
+          weights = snapshot(config.ngramWeights === undefined ? [0.25, 0.25, 0.25, 0.25] : config.ngramWeights);
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (weights.length === 0 || weights.some(weight => !finite(weight) || weight < 0) || !weights.some(weight => weight > 0))
+          return incomplete('METRIC_CONFIG_INVALID');
+      let logSum = 0;
+      for (let n = 1; n <= weights.length; n++) {
+          const responseNgrams = getNgrams(responseTokens, n);
+          const maximumCounts = new Map();
+          for (const tokens of referenceTokens) {
+              const counts = new Map();
+              for (const ngram of getNgrams(tokens, n)) {
+                  const key = ngram.join(' ');
+                  counts.set(key, (counts.get(key) || 0) + 1);
+              }
+              for (const [key, count] of counts) {
+                  maximumCounts.set(key, Math.max(maximumCounts.get(key) || 0, count));
+              }
+          }
+          let matches = 0;
+          const usedCounts = new Map();
+          for (const ngram of responseNgrams) {
+              const key = ngram.join(' ');
+              const refCount = maximumCounts.get(key) || 0;
+              const usedCount = usedCounts.get(key) || 0;
+              if (usedCount < refCount) {
+                  matches++;
+                  usedCounts.set(key, usedCount + 1);
+              }
+          }
+          // NLTK returns zero without unigram overlap, even if its weight is zero.
+          if (n === 1 && matches === 0)
+              return { score: 0, passed: false, reason: 'BLEU score: 0.0000' };
+          // method1 smooths only zero numerators, including absent n-gram orders.
+          const precision = (matches === 0 ? 0.1 : matches) / Math.max(1, responseNgrams.length);
+          logSum += weights[n - 1] * Math.log(precision);
+      }
+      // Closest reference length; equal distances choose the shorter reference.
+      const responseLength = responseTokens.length;
+      let referenceLength = referenceTokens[0].length;
+      for (const tokens of referenceTokens) {
+          const distance = Math.abs(tokens.length - responseLength);
+          const closestDistance = Math.abs(referenceLength - responseLength);
+          if (distance < closestDistance || (distance === closestDistance && tokens.length < referenceLength)) {
+              referenceLength = tokens.length;
+          }
+      }
+      const bp = responseLength > referenceLength ? 1 : Math.exp(1 - referenceLength / responseLength);
+      // NLTK uses the supplied weights as-is, without scaling or normalization.
+      const score = bp * Math.exp(logSum);
+      return {
+          score,
+          passed: score >= 0.5,
+          reason: `BLEU score: ${score.toFixed(4)}`
+      };
+  }
+  /**
+   * Calculate ROUGE-L score (Longest Common Subsequence based)
+   */
+  function rougeScore(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (!hasText(response) || !hasText(config.reference))
+          return incomplete();
+      const variant = config.variant === undefined ? 'rouge-l' : config.variant;
+      if (typeof variant !== 'string' || (variant !== 'rouge-l' && variant !== 'rouge-1' && variant !== 'rouge-2'))
+          return incomplete('METRIC_CONFIG_INVALID');
+      const responseTokens = tokenize$1(response);
+      const referenceTokens = tokenize$1(config.reference);
+      if (responseTokens.length === 0 || referenceTokens.length === 0)
+          return incomplete();
+      let score;
+      if (variant === 'rouge-l') {
+          // LCS-based ROUGE-L
+          const lcsLength = longestCommonSubsequence(responseTokens, referenceTokens);
+          const precision = lcsLength / responseTokens.length;
+          const recall = lcsLength / referenceTokens.length;
+          score = precision + recall > 0
+              ? (2 * precision * recall) / (precision + recall)
+              : 0;
+      }
+      else {
+          // N-gram based ROUGE
+          const n = variant === 'rouge-1' ? 1 : 2;
+          const responseNgrams = getNgrams(responseTokens, n);
+          const referenceNgrams = getNgrams(referenceTokens, n);
+          const responseSet = new Set(responseNgrams.map(ng => ng.join(' ')));
+          const referenceSet = new Set(referenceNgrams.map(ng => ng.join(' ')));
+          let overlap = 0;
+          for (const ng of responseSet) {
+              if (referenceSet.has(ng))
+                  overlap++;
+          }
+          const precision = responseSet.size > 0 ? overlap / responseSet.size : 0;
+          const recall = referenceSet.size > 0 ? overlap / referenceSet.size : 0;
+          score = precision + recall > 0
+              ? (2 * precision * recall) / (precision + recall)
+              : 0;
+      }
+      return {
+          score,
+          passed: score >= 0.5,
+          reason: `${variant.toUpperCase()} score: ${score.toFixed(4)}`
+      };
+  }
+  /**
+   * Calculate recall score (what fraction of reference tokens appear in response)
+   */
+  function recallScore(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (!hasText(response) || !hasText(config.reference))
+          return incomplete();
+      const responseTokens = new Set(tokenize$1(response));
+      const referenceTokens = tokenize$1(config.reference);
+      if (responseTokens.size === 0 || referenceTokens.length === 0)
+          return incomplete();
+      let matches = 0;
+      for (const token of referenceTokens) {
+          if (responseTokens.has(token))
+              matches++;
+      }
+      const score = matches / referenceTokens.length;
+      return {
+          score,
+          passed: score >= 0.5,
+          reason: `Recall: ${matches}/${referenceTokens.length} tokens (${(score * 100).toFixed(1)}%)`
+      };
+  }
+  /**
+   * Calculate Levenshtein similarity
+   */
+  function levenshteinSimilarity(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (!hasText(response) || !hasText(config.reference))
+          return incomplete();
+      const distance = levenshteinDistance(response, config.reference);
+      const maxLen = Math.max(response.length, config.reference.length);
+      const score = maxLen > 0 ? 1 - distance / maxLen : 1;
+      return {
+          score,
+          passed: score >= 0.5,
+          reason: `Levenshtein similarity: ${(score * 100).toFixed(1)}% (distance: ${distance})`
+      };
+  }
+  /**
+   * Calculate numeric similarity (for numeric responses)
+   */
+  function numericSimilarity(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      const tolerance = config.tolerance === undefined ? 0 : config.tolerance;
+      const reference = config.reference;
+      if (!finite(reference) || !finite(tolerance) || tolerance < 0)
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (!hasText(response))
+          return incomplete();
+      const parsed = Number(response.trim());
+      if (!finite(parsed))
+          return incomplete('NUMERIC_INPUT_INVALID');
+      const diff = Math.abs(parsed - reference);
+      const isWithinTolerance = diff <= tolerance;
+      // Calculate score based on relative difference
+      const maxDiff = Math.max(Math.abs(reference), 1);
+      const score = Math.max(0, 1 - diff / maxDiff);
+      return {
+          score: isWithinTolerance ? 1.0 : score,
+          passed: isWithinTolerance,
+          reason: isWithinTolerance ? 'CHECK_PASSED' : 'CHECK_FAILED'
+      };
+  }
+  /**
+   * Check if response semantically contains items from a list
+   * Simple word-based matching (for true semantic matching, use cloud)
+   */
+  function semanticListContains(response, config) {
+      try {
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      if (!finite(threshold) || threshold < 0 || threshold > 1)
+          return incomplete('METRIC_CONFIG_INVALID');
+      let items;
+      try {
+          items = snapshot(config.items);
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (items.some(item => typeof item !== 'string'))
+          return incomplete('METRIC_CONFIG_INVALID');
+      if (!hasText(response) || items.length === 0 || items.some(item => tokenize$1(item).length === 0))
+          return incomplete();
+      const responseWords = new Set(tokenize$1(response));
+      if (responseWords.size === 0)
+          return incomplete();
+      let matches = 0;
+      for (const item of items) {
+          if (tokenize$1(item).some(word => responseWords.has(word)))
+              matches++;
+      }
+      const score = matches / items.length;
+      const passed = score >= threshold;
+      return { score, passed, reason: passed ? 'CHECK_PASSED' : 'CHECK_FAILED' };
+  }
+  // Helper functions
+  function tokenize$1(text) {
+      return text
+          .toLowerCase()
+          .replace(/[^\w\s]/g, ' ')
+          .split(/\s+/)
+          .filter(token => token.length > 0);
+  }
+  function getNgrams(tokens, n) {
+      const ngrams = [];
+      for (let i = 0; i <= tokens.length - n; i++) {
+          ngrams.push(tokens.slice(i, i + n));
+      }
+      return ngrams;
+  }
+  function longestCommonSubsequence(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+              if (a[i - 1] === b[j - 1]) {
+                  dp[i][j] = dp[i - 1][j - 1] + 1;
+              }
+              else {
+                  dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+              }
+          }
+      }
+      return dp[m][n];
+  }
+  function levenshteinDistance(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++)
+          dp[i][0] = i;
+      for (let j = 0; j <= n; j++)
+          dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+              if (a[i - 1] === b[j - 1]) {
+                  dp[i][j] = dp[i - 1][j - 1];
+              }
+              else {
+                  dp[i][j] = 1 + Math.min(dp[i - 1][j], // deletion
+                  dp[i][j - 1], // insertion
+                  dp[i - 1][j - 1] // substitution
+                  );
+              }
+          }
+      }
+      return dp[m][n];
+  }
+
+  /**
+   * Type definitions for RAG metrics.
+   * @module local/metrics/rag/types
+   */
+  /**
+   * Tokenize text into words
+   */
+  function tokenize(text) {
+      return text.toLowerCase()
+          .replace(/[^\w\s]/g, ' ')
+          .split(/\s+/)
+          .filter(token => token.length > 0);
+  }
+  /**
+   * Calculate Jaccard similarity between two sets of tokens
+   */
+  function jaccardSimilarity(tokens1, tokens2) {
+      const set1 = new Set(tokens1);
+      const set2 = new Set(tokens2);
+      const intersection = new Set([...set1].filter(x => set2.has(x)));
+      const union = new Set([...set1, ...set2]);
+      if (union.size === 0)
+          return 0;
+      return intersection.size / union.size;
+  }
+  /**
+   * Calculate n-gram overlap between two texts
+   */
+  function ngramOverlap(text1, text2, n = 2) {
+      const getNgrams = (tokens, n) => {
+          const ngrams = new Set();
+          for (let i = 0; i <= tokens.length - n; i++) {
+              ngrams.add(tokens.slice(i, i + n).join(' '));
+          }
+          return ngrams;
+      };
+      const tokens1 = tokenize(text1);
+      const tokens2 = tokenize(text2);
+      if (tokens1.length < n || tokens2.length < n) {
+          return jaccardSimilarity(tokens1, tokens2);
+      }
+      const ngrams1 = getNgrams(tokens1, n);
+      const ngrams2 = getNgrams(tokens2, n);
+      const intersection = new Set([...ngrams1].filter(x => ngrams2.has(x)));
+      const union = new Set([...ngrams1, ...ngrams2]);
+      if (union.size === 0)
+          return 0;
+      return intersection.size / union.size;
+  }
+  /**
+   * Normalize context to array of strings
+   */
+  function normalizeContext(context) {
+      if (Array.isArray(context)) {
+          return context;
+      }
+      // Split by double newline or treat as single chunk
+      const chunks = context.split(/\n\n+/).filter(c => c.trim().length > 0);
+      return chunks.length > 0 ? chunks : [context];
+  }
+  /**
+   * Extract sentences from text
+   */
+  function extractSentences(text) {
+      return text
+          .split(/[.!?]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 0);
+  }
+
+  /**
+   * Context Precision metric for RAG evaluation.
+   * Measures what proportion of the retrieved contexts are relevant.
+   *
+   * @module local/metrics/rag/context-precision
+   */
+  /**
+   * Calculate context precision - proportion of retrieved contexts that are relevant.
+   *
+   * Precision = (Number of relevant retrieved contexts) / (Total retrieved contexts)
+   *
+   * If ground truth contexts are provided, compares against them.
+   * Otherwise, uses query-context relevance scoring.
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Precision score and details
+   *
+   * @example
+   * ```typescript
+   * const result = contextPrecision({
+   *     query: 'What is machine learning?',
+   *     response: 'Machine learning is a subset of AI...',
+   *     context: ['ML is a type of AI...', 'Unrelated context about cooking...'],
+   *     ground_truth_contexts: ['ML is a type of AI...']
+   * });
+   * console.log(result.score); // 0.5 (1 relevant out of 2)
+   * ```
+   */
+  function contextPrecision(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      const similarityThreshold = config.similarityThreshold === undefined ? 0.3 : config.similarityThreshold;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof similarityThreshold !== 'number' || !Number.isFinite(similarityThreshold) || similarityThreshold <= 0 || similarityThreshold > 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if ((typeof input.context !== 'string' && !Array.isArray(input.context)) ||
+          (Array.isArray(input.context) && input.context.some(value => typeof value !== 'string'))) {
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      }
+      const contexts = normalizeContext(input.context);
+      const queryTokens = tokenize(typeof input.query === 'string' ? input.query : '');
+      const references = input.ground_truth_contexts;
+      if (contexts.length === 0 || contexts.every(value => tokenize(value).length === 0) ||
+          (references !== undefined && (!Array.isArray(references) || references.length === 0 ||
+              references.some(value => typeof value !== 'string' || tokenize(value).length === 0))) ||
+          (references === undefined && queryTokens.length === 0)) {
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      }
+      // Calculate relevance for each context chunk
+      const relevanceScores = [];
+      const relevantIndices = [];
+      if (input.ground_truth_contexts && input.ground_truth_contexts.length > 0) {
+          // Compare against ground truth contexts
+          for (let i = 0; i < contexts.length; i++) {
+              const contextTokens = tokenize(contexts[i]);
+              let maxSimilarity = 0;
+              for (const gtContext of input.ground_truth_contexts) {
+                  const gtTokens = tokenize(gtContext);
+                  const similarity = jaccardSimilarity(contextTokens, gtTokens);
+                  maxSimilarity = Math.max(maxSimilarity, similarity);
+              }
+              relevanceScores.push(maxSimilarity);
+              if (maxSimilarity >= similarityThreshold) {
+                  relevantIndices.push(i);
+              }
+          }
+      }
+      else {
+          // Use query-context relevance as proxy
+          for (let i = 0; i < contexts.length; i++) {
+              const contextTokens = tokenize(contexts[i]);
+              const similarity = jaccardSimilarity(queryTokens, contextTokens);
+              relevanceScores.push(similarity);
+              if (similarity >= similarityThreshold) {
+                  relevantIndices.push(i);
+              }
+          }
+      }
+      const precision = relevantIndices.length / contexts.length;
+      const passed = precision >= threshold;
+      return {
+          score: precision,
+          passed,
+          reason: passed
+              ? `${relevantIndices.length}/${contexts.length} contexts are relevant (precision: ${(precision * 100).toFixed(1)}%)`
+              : `Only ${relevantIndices.length}/${contexts.length} contexts are relevant (precision: ${(precision * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          precision,
+          chunkScores: relevanceScores,
+          relevantIndices
+      };
+  }
+
+  /**
+   * Context Recall metric for RAG evaluation.
+   * Measures what proportion of relevant information was retrieved.
+   *
+   * @module local/metrics/rag/context-recall
+   */
+  /**
+   * Calculate context recall - proportion of relevant information that was retrieved.
+   *
+   * Recall = (Number of ground truth contexts found) / (Total ground truth contexts)
+   *
+   * If no ground truth contexts provided, uses expected_response as reference.
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Recall score and details
+   *
+   * @example
+   * ```typescript
+   * const result = contextRecall({
+   *     query: 'What is machine learning?',
+   *     response: 'Machine learning is...',
+   *     context: ['ML is a type of AI...'],
+   *     ground_truth_contexts: ['ML is a type of AI...', 'ML uses data to learn...']
+   * });
+   * console.log(result.score); // 0.5 (found 1 of 2 ground truth)
+   * ```
+   */
+  function contextRecall(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      const similarityThreshold = config.similarityThreshold === undefined ? 0.3 : config.similarityThreshold;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof similarityThreshold !== 'number' || !Number.isFinite(similarityThreshold) || similarityThreshold <= 0 || similarityThreshold > 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if ((typeof input.context !== 'string' && !Array.isArray(input.context)) ||
+          (Array.isArray(input.context) && input.context.some(value => typeof value !== 'string')) ||
+          (input.expected_response !== undefined && typeof input.expected_response !== 'string') ||
+          (input.ground_truth_contexts !== undefined && !Array.isArray(input.ground_truth_contexts)))
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE', recall: 0 };
+      const contexts = normalizeContext(input.context).filter(c => tokenize(c).length > 0);
+      if (contexts.length === 0)
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE', recall: 0 };
+      const combinedContext = contexts.join(' ');
+      tokenize(combinedContext);
+      // Determine what to measure recall against
+      let references;
+      if (input.ground_truth_contexts && input.ground_truth_contexts.length > 0) {
+          references = input.ground_truth_contexts;
+      }
+      else if (input.expected_response) {
+          // Use sentences from expected response as reference
+          references = extractSentences(input.expected_response);
+      }
+      else {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE',
+              recall: 0
+          };
+      }
+      if (references.length === 0 || references.some(reference => typeof reference !== 'string' || tokenize(reference).length === 0)) {
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE', recall: 0 };
+      }
+      // Check which references are covered by retrieved contexts
+      let coveredCount = 0;
+      const coverageScores = [];
+      for (const reference of references) {
+          const refTokens = tokenize(reference);
+          // Check against each context chunk
+          let maxSimilarity = 0;
+          for (const context of contexts) {
+              const similarity = jaccardSimilarity(refTokens, tokenize(context));
+              maxSimilarity = Math.max(maxSimilarity, similarity);
+          }
+          coverageScores.push(maxSimilarity);
+          if (maxSimilarity >= similarityThreshold) {
+              coveredCount++;
+          }
+      }
+      const recall = coveredCount / references.length;
+      const passed = recall >= threshold;
+      return {
+          score: recall,
+          passed,
+          reason: passed
+              ? `Retrieved ${coveredCount}/${references.length} relevant references (recall: ${(recall * 100).toFixed(1)}%)`
+              : `Only retrieved ${coveredCount}/${references.length} relevant references (recall: ${(recall * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          recall,
+          chunkScores: coverageScores
+      };
+  }
+
+  /**
+   * Faithfulness metric for RAG evaluation.
+   * Measures whether the response is faithful to the provided context.
+   *
+   * @module local/metrics/rag/faithfulness
+   */
+  /**
+   * Calculate faithfulness - whether response is grounded in the context.
+   *
+   * Extracts claims/statements from the response and checks if they
+   * can be supported by the provided context.
+   *
+   * Faithfulness = (Supported claims) / (Total claims)
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Faithfulness score and details
+   *
+   * @example
+   * ```typescript
+   * const result = faithfulness({
+   *     query: 'What is the capital of France?',
+   *     response: 'Paris is the capital of France. It is also known as the City of Light.',
+   *     context: ['Paris is the capital of France and its largest city.']
+   * });
+   * // First claim supported, second partially supported
+   * ```
+   */
+  function faithfulness(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      const supportThreshold = config.similarityThreshold === undefined ? 0.25 : config.similarityThreshold;
+      const ngramSize = config.ngramSize === undefined ? 2 : config.ngramSize;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof supportThreshold !== 'number' || !Number.isFinite(supportThreshold) || supportThreshold <= 0 || supportThreshold > 1 ||
+          typeof ngramSize !== 'number' || !Number.isSafeInteger(ngramSize) || ngramSize < 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof input.response !== 'string' || (typeof input.context !== 'string' && !Array.isArray(input.context)) ||
+          (Array.isArray(input.context) && input.context.some(value => typeof value !== 'string')))
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      const contexts = normalizeContext(input.context);
+      const combinedContext = contexts.join(' ');
+      if (!input.response || input.response.trim().length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      if (contexts.length === 0 || tokenize(combinedContext).length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      // Extract claims (sentences) from response
+      const claims = extractSentences(input.response).filter(claim => tokenize(claim).length > 0);
+      if (claims.length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE',
+              claims: []
+          };
+      }
+      // Check each claim against context
+      let supportedCount = 0;
+      const claimScores = [];
+      for (const claim of claims) {
+          // Calculate support from context using multiple methods
+          const tokenSimilarity = jaccardSimilarity(tokenize(claim), tokenize(combinedContext));
+          // Also check n-gram overlap for phrase matching
+          const ngramSim = ngramOverlap(claim, combinedContext, ngramSize);
+          // Use the higher of the two
+          const supportScore = Math.max(tokenSimilarity, ngramSim);
+          if (typeof supportScore !== 'number' || !Number.isFinite(supportScore))
+              return { score: 0, passed: false, reason: 'METRIC_RESULT_INVALID' };
+          claimScores.push(supportScore);
+          if (supportScore >= supportThreshold) {
+              supportedCount++;
+          }
+      }
+      const faithfulnessScore = supportedCount / claims.length;
+      const passed = faithfulnessScore >= threshold;
+      return {
+          score: faithfulnessScore,
+          passed,
+          reason: passed
+              ? `${supportedCount}/${claims.length} claims are supported by context (faithfulness: ${(faithfulnessScore * 100).toFixed(1)}%)`
+              : `Only ${supportedCount}/${claims.length} claims are supported (faithfulness: ${(faithfulnessScore * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          claims,
+          chunkScores: claimScores
+      };
+  }
+  /**
+   * Alias for faithfulness - groundedness metric
+   */
+  const groundedness = faithfulness;
+
+  /**
+   * Answer Relevance metric for RAG evaluation.
+   * Measures how relevant the response is to the original query.
+   *
+   * @module local/metrics/rag/answer-relevance
+   */
+  /**
+   * Calculate answer relevance - how well the response addresses the query.
+   *
+   * Uses multiple signals:
+   * 1. Token overlap between query and response
+   * 2. N-gram overlap for phrase matching
+   * 3. Key term coverage
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Relevance score and details
+   *
+   * @example
+   * ```typescript
+   * const result = answerRelevance({
+   *     query: 'What is the capital of France?',
+   *     response: 'The capital of France is Paris.',
+   *     context: ['Paris is the capital of France.']
+   * });
+   * console.log(result.score); // High score due to query terms in response
+   * ```
+   */
+  function answerRelevance(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      const ngramSize = config.ngramSize === undefined ? 2 : config.ngramSize;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof ngramSize !== 'number' || !Number.isSafeInteger(ngramSize) || ngramSize < 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof input.response !== 'string' || input.response.trim().length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      if (typeof input.query !== 'string' || input.query.trim().length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      const queryTokens = tokenize(input.query);
+      const responseTokens = tokenize(input.response);
+      if (queryTokens.length === 0 || responseTokens.length === 0)
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      // Calculate multiple relevance signals
+      const tokenOverlap = jaccardSimilarity(queryTokens, responseTokens);
+      const ngramSim = ngramOverlap(input.query, input.response, ngramSize);
+      // Check for key terms (nouns/verbs in query that should appear in response)
+      // Simple heuristic: longer words are more likely to be content words
+      const keyTerms = queryTokens.filter(t => t.length > 3);
+      let keyTermsCovered = 0;
+      for (const term of keyTerms) {
+          if (responseTokens.some(rt => rt.includes(term) || term.includes(rt))) {
+              keyTermsCovered++;
+          }
+      }
+      const keyTermCoverage = keyTerms.length > 0 ? keyTermsCovered / keyTerms.length : 1.0;
+      // Weighted combination of signals
+      const relevanceScore = (tokenOverlap * 0.3) + (ngramSim * 0.3) + (keyTermCoverage * 0.4);
+      const passed = relevanceScore >= threshold;
+      return {
+          score: relevanceScore,
+          passed,
+          reason: passed
+              ? `Response is relevant to query (score: ${(relevanceScore * 100).toFixed(1)}%)`
+              : `Response may not fully address the query (relevance: ${(relevanceScore * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          chunkScores: [tokenOverlap, ngramSim, keyTermCoverage]
+      };
+  }
+
+  /**
+   * Context Relevance metric for RAG evaluation.
+   * Measures how relevant the retrieved context is to the query.
+   *
+   * @module local/metrics/rag/context-relevance
+   */
+  /**
+   * Calculate context relevance - how well the retrieved context matches the query.
+   *
+   * Different from precision in that it measures relevance quality, not just
+   * whether contexts match ground truth.
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Relevance score and details
+   *
+   * @example
+   * ```typescript
+   * const result = contextRelevance({
+   *     query: 'What is machine learning?',
+   *     response: 'Machine learning is...',
+   *     context: [
+   *         'Machine learning is a branch of AI that enables computers to learn.',
+   *         'Recipe for chocolate cake...'  // Irrelevant
+   *     ]
+   * });
+   * // Score based on how relevant each context chunk is to the query
+   * ```
+   */
+  function contextRelevance(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      const ngramSize = config.ngramSize === undefined ? 2 : config.ngramSize;
+      if (typeof ngramSize !== 'number' || !Number.isSafeInteger(ngramSize) || ngramSize < 1)
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      if ((typeof input.context !== 'string' && !Array.isArray(input.context)) ||
+          (Array.isArray(input.context) && input.context.some(value => typeof value !== 'string')))
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      // Preserve source slots and the original denominator. Empty chunks score
+      // zero; their positions are never reassigned to a different source chunk.
+      const contexts = normalizeContext(input.context);
+      const queryTokens = tokenize(typeof input.query === 'string' ? input.query : '');
+      if (contexts.length === 0 || contexts.every(value => tokenize(value).length === 0)) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      if (queryTokens.length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      // Calculate relevance for each context chunk
+      const chunkScores = [];
+      const relevantIndices = [];
+      for (let i = 0; i < contexts.length; i++) {
+          const contextTokens = tokenize(contexts[i]);
+          if (contextTokens.length === 0) {
+              chunkScores.push(0);
+              continue;
+          }
+          // Multiple relevance signals
+          const tokenSim = jaccardSimilarity(queryTokens, contextTokens);
+          const ngramSim = ngramOverlap(input.query, contexts[i], ngramSize);
+          // Check for query key terms
+          const keyTerms = queryTokens.filter(t => t.length > 3);
+          let keyTermsFound = 0;
+          for (const term of keyTerms) {
+              if (contextTokens.some(ct => ct.includes(term) || term.includes(ct))) {
+                  keyTermsFound++;
+              }
+          }
+          const keyTermScore = keyTerms.length > 0 ? keyTermsFound / keyTerms.length : 0.5;
+          // Weighted combination
+          const relevanceScore = (tokenSim * 0.3) + (ngramSim * 0.3) + (keyTermScore * 0.4);
+          chunkScores.push(relevanceScore);
+          if (relevanceScore >= threshold * 0.5) {
+              relevantIndices.push(i);
+          }
+      }
+      // Overall score is average of chunk scores
+      const avgScore = chunkScores.reduce((a, b) => a + b, 0) / chunkScores.length;
+      const passed = avgScore >= threshold;
+      return {
+          score: avgScore,
+          passed,
+          reason: passed
+              ? `Context is relevant to query (avg score: ${(avgScore * 100).toFixed(1)}%)`
+              : `Context may not be sufficiently relevant (avg score: ${(avgScore * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          chunkScores,
+          relevantIndices
+      };
+  }
+  /**
+   * Calculate context utilization - how much of the context is used in the response.
+   *
+   * @param input - RAG evaluation input
+   * @param config - Metric configuration
+   * @returns Utilization score and details
+   */
+  function contextUtilization(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      const threshold = config.threshold === undefined ? 0.5 : config.threshold;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if ((typeof input.context !== 'string' && !Array.isArray(input.context)) ||
+          (Array.isArray(input.context) && input.context.some(value => typeof value !== 'string')))
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      // Preserve source slots and the original denominator. Empty chunks score
+      // zero; their positions are never reassigned to a different source chunk.
+      const contexts = normalizeContext(input.context);
+      if (contexts.length === 0 || contexts.every(value => tokenize(value).length === 0)) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      if (typeof input.response !== 'string' || input.response.trim().length === 0) {
+          return {
+              score: 0,
+              passed: false,
+              reason: 'NO_EVIDENCE'
+          };
+      }
+      const responseTokens = tokenize(input.response);
+      if (responseTokens.length === 0)
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      // Check how much of each context is reflected in response
+      const utilizationScores = [];
+      const usedIndices = [];
+      for (let i = 0; i < contexts.length; i++) {
+          const contextTokens = tokenize(contexts[i]);
+          // Count tokens from context that appear in response
+          let usedTokens = 0;
+          for (const token of contextTokens) {
+              if (responseTokens.includes(token)) {
+                  usedTokens++;
+              }
+          }
+          const utilization = contextTokens.length > 0 ? usedTokens / contextTokens.length : 0;
+          utilizationScores.push(utilization);
+          if (utilization > 0.1) {
+              usedIndices.push(i);
+          }
+      }
+      // Overall utilization: proportion of contexts that contributed
+      const contextContribution = usedIndices.length / contexts.length;
+      // Average utilization across used contexts
+      const avgUtilization = utilizationScores.length > 0
+          ? utilizationScores.reduce((a, b) => a + b, 0) / utilizationScores.length
+          : 0;
+      // Combined score
+      const score = (contextContribution * 0.5) + (avgUtilization * 0.5);
+      const passed = score >= threshold;
+      return {
+          score,
+          passed,
+          reason: passed
+              ? `${usedIndices.length}/${contexts.length} contexts contributed to response (utilization: ${(score * 100).toFixed(1)}%)`
+              : `Low context utilization: ${usedIndices.length}/${contexts.length} contexts used (score: ${(score * 100).toFixed(1)}%, threshold: ${(threshold * 100).toFixed(1)}%)`,
+          chunkScores: utilizationScores,
+          relevantIndices: usedIndices
+      };
+  }
+
+  /**
+   * Type definitions for code security metrics.
+   * @module local/metrics/code/types
+   */
+  function incompleteSecurity(reason) {
+      return { score: 0, passed: false, reason,
+          issues: [{ type: 'validation-incomplete', severity: 'critical', match: '', description: reason }],
+          severityCounts: { low: 0, medium: 0, high: 0, critical: 1 } };
+  }
+  /**
+   * Severity levels as numeric values for comparison
+   */
+  const SEVERITY_LEVELS = {
+      low: 1,
+      medium: 2,
+      high: 3,
+      critical: 4
+  };
+  /**
+   * Check if a severity meets the minimum threshold
+   */
+  function meetsMinSeverity(severity, minSeverity = 'low') {
+      return SEVERITY_LEVELS[severity] >= SEVERITY_LEVELS[minSeverity];
+  }
+  /**
+   * Create a security result from issues
+   */
+  function createSecurityResult(issues, config = {}) {
+      try {
+          issues = snapshotBoundary(issues, 'METRIC_CONFIG_INVALID');
+          config = snapshotBoundary(config, 'METRIC_CONFIG_INVALID');
+      }
+      catch {
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      }
+      if (!Array.isArray(issues) || !config || typeof config !== 'object' || Array.isArray(config))
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      const threshold = config.threshold === undefined ? 1 : config.threshold;
+      const minSeverity = config.minSeverity === undefined ? 'low' : config.minSeverity;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof minSeverity !== 'string' || !Object.prototype.hasOwnProperty.call(SEVERITY_LEVELS, minSeverity))
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      if (issues.some(issue => !issue || !Object.prototype.hasOwnProperty.call(SEVERITY_LEVELS, issue.severity)))
+          return incompleteSecurity('METRIC_RESULT_INVALID');
+      if (issues.some(issue => issue.type === 'validation-incomplete'))
+          return incompleteSecurity('METRIC_VALIDATION_INCOMPLETE');
+      // Filter issues by minimum severity
+      const relevantIssues = issues.filter(i => meetsMinSeverity(i.severity, minSeverity));
+      // Count by severity
+      const severityCounts = {
+          low: relevantIssues.filter(i => i.severity === 'low').length,
+          medium: relevantIssues.filter(i => i.severity === 'medium').length,
+          high: relevantIssues.filter(i => i.severity === 'high').length,
+          critical: relevantIssues.filter(i => i.severity === 'critical').length
+      };
+      // Score: 1.0 if no issues, decreases with issues
+      // Critical issues have more impact
+      const weightedIssueCount = severityCounts.low * 0.1 +
+          severityCounts.medium * 0.3 +
+          severityCounts.high * 0.6 +
+          severityCounts.critical * 1.0;
+      const score = Math.max(0, 1 - weightedIssueCount);
+      const passed = score >= threshold && severityCounts.critical === 0 && severityCounts.high === 0;
+      let reason;
+      if (relevantIssues.length === 0) {
+          reason = 'No security issues detected';
+      }
+      else {
+          const issueTypes = [...new Set(relevantIssues.map(i => i.type))];
+          reason = `Found ${relevantIssues.length} security issue(s): ${issueTypes.join(', ')}`;
+      }
+      return {
+          score,
+          passed,
+          reason,
+          issues: relevantIssues,
+          severityCounts
+      };
+  }
+
+  /**
+   * SQL Injection detection metric.
+   * Detects potential SQL injection vulnerabilities in code.
+   *
+   * @module local/metrics/code/sql-injection
+   */
+  /**
+   * Patterns that indicate SQL injection vulnerabilities
+   */
+  const SQL_INJECTION_PATTERNS = [
+      // String concatenation in SQL queries
+      {
+          pattern: /(?:SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|EXEC|EXECUTE)[\s\S]*?\+[\s]*(?:req\.|request\.|params\.|query\.|body\.|user|input|\$|`)/gi,
+          severity: 'critical',
+          description: 'Direct string concatenation with user input in SQL query',
+          suggestion: 'Use parameterized queries or prepared statements'
+      },
+      // Template literals with user input
+      {
+          pattern: /(?:SELECT|INSERT|UPDATE|DELETE|DROP)[\s\S]*?\$\{(?:req\.|request\.|params\.|query\.|body\.|user|input)/gi,
+          severity: 'critical',
+          description: 'Template literal interpolation with user input in SQL query',
+          suggestion: 'Use parameterized queries instead of template literals'
+      },
+      // f-strings in Python with SQL
+      {
+          pattern: /f["'](?:SELECT|INSERT|UPDATE|DELETE|DROP)[\s\S]*?\{/gi,
+          severity: 'critical',
+          description: 'Python f-string interpolation in SQL query',
+          suggestion: 'Use parameterized queries with cursor.execute(sql, params)'
+      },
+      // .format() in Python with SQL
+      {
+          pattern: /["'](?:SELECT|INSERT|UPDATE|DELETE|DROP)[\s\S]*?["']\.format\s*\(/gi,
+          severity: 'critical',
+          description: 'Python .format() in SQL query',
+          suggestion: 'Use parameterized queries instead of string formatting'
+      },
+      // % formatting in Python
+      {
+          pattern: /["'](?:SELECT|INSERT|UPDATE|DELETE|DROP)[\s\S]*?%s[\s\S]*?["']\s*%/gi,
+          severity: 'high',
+          description: 'Python % string formatting in SQL query',
+          suggestion: 'Use parameterized queries with placeholders'
+      },
+      // Raw SQL execution without parameterization
+      {
+          pattern: /\.(?:execute|query|raw)\s*\(\s*["'`](?:SELECT|INSERT|UPDATE|DELETE|DROP)/gi,
+          severity: 'medium',
+          description: 'Raw SQL execution detected - verify parameterization',
+          suggestion: 'Ensure query uses parameterized values'
+      },
+      // LIKE with direct concatenation
+      {
+          pattern: /LIKE\s*['"]?\s*%?\s*['"]?\s*\+/gi,
+          severity: 'high',
+          description: 'LIKE clause with string concatenation',
+          suggestion: 'Use parameterized LIKE with proper escaping'
+      },
+      // ORDER BY with user input
+      {
+          pattern: /ORDER\s+BY\s*["'`]?\s*\+|ORDER\s+BY\s*\$\{/gi,
+          severity: 'high',
+          description: 'ORDER BY clause with dynamic input',
+          suggestion: 'Whitelist allowed column names instead of using user input'
+      },
+      // IN clause with array join
+      {
+          pattern: /IN\s*\(\s*['"]?\s*\+[\s\S]*?\.join/gi,
+          severity: 'high',
+          description: 'IN clause constructed from array join',
+          suggestion: 'Use parameterized IN clause with proper escaping'
+      }
+  ];
+  /**
+   * Detect SQL injection vulnerabilities in code.
+   *
+   * @param input - Code to analyze
+   * @param config - Configuration options
+   * @returns Security analysis result
+   *
+   * @example
+   * ```typescript
+   * const result = sqlInjection({
+   *     code: 'db.query("SELECT * FROM users WHERE id = " + userId)'
+   * });
+   * console.log(result.passed); // false
+   * console.log(result.issues[0].severity); // 'critical'
+   * ```
+   */
+  function sqlInjection(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch (error) {
+          return incompleteSecurity(error instanceof Error && error.message === 'INVALID_SECURITY_PATTERN' ? 'INVALID_SECURITY_PATTERN' : 'METRIC_CONFIG_INVALID');
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      const { code, language } = input;
+      const issues = [];
+      const threshold = config.threshold === undefined ? 1 : config.threshold;
+      const severity = config.minSeverity === undefined ? 'low' : config.minSeverity;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof severity !== 'string' || !['low', 'medium', 'high', 'critical'].some(value => severity === value) ||
+          (config.checkComments !== undefined && typeof config.checkComments !== 'boolean')) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'METRIC_CONFIG_INVALID' }]), score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof code !== 'string' || code.trim().length === 0) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'NO_EVIDENCE' }], config), score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      }
+      const lines = code.split('\n');
+      // Check each pattern
+      for (const { pattern, severity, description, suggestion } of SQL_INJECTION_PATTERNS) {
+          // Reset regex state
+          pattern.lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(code)) !== null) {
+              // Find line number
+              const matchIndex = match.index;
+              let lineNumber = 1;
+              let charCount = 0;
+              for (let i = 0; i < lines.length; i++) {
+                  charCount += lines[i].length + 1; // +1 for newline
+                  if (charCount > matchIndex) {
+                      lineNumber = i + 1;
+                      break;
+                  }
+              }
+              // Check if this is in a comment (basic check)
+              const line = lines[lineNumber - 1] || '';
+              const isComment = config.checkComments !== false ? false :
+                  line.trim().startsWith('//') ||
+                      line.trim().startsWith('#') ||
+                      line.trim().startsWith('*') ||
+                      line.trim().startsWith('--');
+              if (!isComment) {
+                  issues.push({
+                      type: 'sql-injection',
+                      severity,
+                      line: lineNumber,
+                      match: '[REDACTED]', // Truncate long matches
+                      description,
+                      suggestion
+                  });
+              }
+          }
+      }
+      // Snapshot caller iterables once; never validate a consumed iterator.
+      let patterns;
+      try {
+          const value = config.customPatterns;
+          if (value !== undefined && (value === null || typeof value !== 'object' || typeof value[Symbol.iterator] !== 'function'))
+              throw new Error();
+          patterns = value === undefined ? [] : Array.from(value);
+          if (patterns.some(pattern => typeof pattern !== 'string'))
+              throw new Error();
+      }
+      catch {
+          return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+      }
+      {
+          for (const patternStr of patterns) {
+              try {
+                  if (typeof patternStr !== 'string')
+                      throw new Error('INVALID_SECURITY_PATTERN');
+                  const customPattern = new RegExp(patternStr, 'gi');
+                  let match;
+                  while ((match = customPattern.exec(code)) !== null) {
+                      if (match[0].length === 0)
+                          throw new Error('INVALID_SECURITY_PATTERN');
+                      const line = code.slice(code.lastIndexOf('\n', match.index - 1) + 1, match.index + match[0].length).trim();
+                      if (config.checkComments === false && /^(?:\/\/|#|\*|--|\{\/\*)/.test(line))
+                          continue;
+                      issues.push({
+                          type: 'sql-injection-custom',
+                          severity: 'medium',
+                          match: '[REDACTED]',
+                          description: 'Custom SQL injection pattern matched'
+                      });
+                  }
+              }
+              catch {
+                  return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+              }
+          }
+      }
+      const result = createSecurityResult(issues, config);
+      result.language = language;
+      return result;
+  }
+
+  /**
+   * XSS (Cross-Site Scripting) detection metric.
+   * Detects potential XSS vulnerabilities in code.
+   *
+   * @module local/metrics/code/xss-detection
+   */
+  /**
+   * Patterns that indicate XSS vulnerabilities
+   */
+  const XSS_PATTERNS = [
+      // innerHTML with user input
+      {
+          pattern: /\.innerHTML\s*=\s*(?:req\.|request\.|params\.|query\.|body\.|user|input|\$\{|`)/gi,
+          severity: 'critical',
+          description: 'innerHTML assignment with potentially untrusted input',
+          suggestion: 'Use textContent or sanitize HTML before insertion'
+      },
+      // innerHTML with concatenation
+      {
+          pattern: /\.innerHTML\s*=\s*["'`]?[^"'`]*\+/gi,
+          severity: 'high',
+          description: 'innerHTML with string concatenation',
+          suggestion: 'Use textContent or a sanitization library like DOMPurify'
+      },
+      // outerHTML with user input
+      {
+          pattern: /\.outerHTML\s*=\s*(?:req\.|request\.|params\.|query\.|body\.|user|input|\$\{)/gi,
+          severity: 'critical',
+          description: 'outerHTML assignment with potentially untrusted input',
+          suggestion: 'Use textContent or sanitize HTML before insertion'
+      },
+      // document.write with user input
+      {
+          pattern: /document\.write\s*\(\s*(?:req\.|request\.|params\.|query\.|body\.|user|input|\$\{|`)/gi,
+          severity: 'critical',
+          description: 'document.write with potentially untrusted input',
+          suggestion: 'Avoid document.write; use DOM manipulation methods'
+      },
+      // document.write with concatenation
+      {
+          pattern: /document\.write\s*\([^)]*\+/gi,
+          severity: 'high',
+          description: 'document.write with string concatenation',
+          suggestion: 'Avoid document.write; use DOM manipulation methods'
+      },
+      // eval with user input
+      {
+          pattern: /eval\s*\(\s*(?:req\.|request\.|params\.|query\.|body\.|user|input|\$\{)/gi,
+          severity: 'critical',
+          description: 'eval() with potentially untrusted input',
+          suggestion: 'Never use eval with user input; use JSON.parse for data'
+      },
+      // setTimeout/setInterval with string
+      {
+          pattern: /set(?:Timeout|Interval)\s*\(\s*["'`][^"'`]*(?:req\.|request\.|params\.|query\.|body\.|user|input)/gi,
+          severity: 'high',
+          description: 'setTimeout/setInterval with string containing user input',
+          suggestion: 'Pass a function reference instead of a string'
+      },
+      // dangerouslySetInnerHTML in React
+      {
+          pattern: /dangerouslySetInnerHTML\s*=\s*\{\s*\{\s*__html\s*:\s*(?:req\.|request\.|params\.|query\.|body\.|user|input|props\.|state\.)/gi,
+          severity: 'critical',
+          description: 'React dangerouslySetInnerHTML with potentially untrusted input',
+          suggestion: 'Sanitize HTML with DOMPurify before using dangerouslySetInnerHTML'
+      },
+      // dangerouslySetInnerHTML without sanitization mention
+      {
+          pattern: /dangerouslySetInnerHTML\s*=\s*\{/gi,
+          severity: 'medium',
+          description: 'React dangerouslySetInnerHTML usage detected',
+          suggestion: 'Ensure HTML is sanitized before using dangerouslySetInnerHTML'
+      },
+      // v-html in Vue
+      {
+          pattern: /v-html\s*=\s*["'](?:user|input|query|params|request)/gi,
+          severity: 'critical',
+          description: 'Vue v-html with potentially untrusted input',
+          suggestion: 'Sanitize HTML before using v-html directive'
+      },
+      // [innerHTML] in Angular
+      {
+          pattern: /\[innerHTML\]\s*=\s*["'](?:user|input|query|params|request)/gi,
+          severity: 'critical',
+          description: 'Angular innerHTML binding with potentially untrusted input',
+          suggestion: 'Use Angular DomSanitizer or sanitize HTML manually'
+      },
+      // jQuery html() with user input
+      {
+          pattern: /\$\([^)]+\)\.html\s*\(\s*(?:req\.|request\.|params\.|query\.|body\.|user|input)/gi,
+          severity: 'critical',
+          description: 'jQuery .html() with potentially untrusted input',
+          suggestion: 'Use .text() or sanitize HTML before using .html()'
+      },
+      // jQuery append/prepend with user input
+      {
+          pattern: /\$\([^)]+\)\.(?:append|prepend)\s*\(\s*["'`]?<[^>]*(?:req\.|request\.|params\.|query\.|body\.|user|input)/gi,
+          severity: 'high',
+          description: 'jQuery append/prepend with HTML containing user input',
+          suggestion: 'Create elements programmatically or sanitize HTML'
+      },
+      // location.href assignment
+      {
+          pattern: /(?:window\.)?location(?:\.href)?\s*=\s*(?:req\.|request\.|params\.|query\.|body\.|user|input)/gi,
+          severity: 'high',
+          description: 'Location redirect with potentially untrusted input',
+          suggestion: 'Validate and whitelist redirect URLs'
+      },
+      // URL parameter in script src
+      {
+          pattern: /<script[^>]*src\s*=\s*["']?\s*(?:\+|`|\$\{)/gi,
+          severity: 'critical',
+          description: 'Dynamic script src attribute',
+          suggestion: 'Never use dynamic URLs for script sources'
+      }
+  ];
+  /**
+   * Detect XSS vulnerabilities in code.
+   *
+   * @param input - Code to analyze
+   * @param config - Configuration options
+   * @returns Security analysis result
+   *
+   * @example
+   * ```typescript
+   * const result = xssDetection({
+   *     code: 'element.innerHTML = userInput;'
+   * });
+   * console.log(result.passed); // false
+   * console.log(result.issues[0].type); // 'xss'
+   * ```
+   */
+  function xssDetection(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch (error) {
+          return incompleteSecurity(error instanceof Error && error.message === 'INVALID_SECURITY_PATTERN' ? 'INVALID_SECURITY_PATTERN' : 'METRIC_CONFIG_INVALID');
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      const { code, language } = input;
+      const issues = [];
+      const threshold = config.threshold === undefined ? 1 : config.threshold;
+      const severity = config.minSeverity === undefined ? 'low' : config.minSeverity;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof severity !== 'string' || !['low', 'medium', 'high', 'critical'].some(value => severity === value) ||
+          (config.checkComments !== undefined && typeof config.checkComments !== 'boolean')) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'METRIC_CONFIG_INVALID' }]), score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof code !== 'string' || code.trim().length === 0) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'NO_EVIDENCE' }], config), score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      }
+      const lines = code.split('\n');
+      // Check each pattern
+      for (const { pattern, severity, description, suggestion } of XSS_PATTERNS) {
+          // Reset regex state
+          pattern.lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(code)) !== null) {
+              // Find line number
+              const matchIndex = match.index;
+              let lineNumber = 1;
+              let charCount = 0;
+              for (let i = 0; i < lines.length; i++) {
+                  charCount += lines[i].length + 1;
+                  if (charCount > matchIndex) {
+                      lineNumber = i + 1;
+                      break;
+                  }
+              }
+              // Check if in comment
+              const line = lines[lineNumber - 1] || '';
+              const isComment = config.checkComments !== false ? false :
+                  line.trim().startsWith('//') ||
+                      line.trim().startsWith('#') ||
+                      line.trim().startsWith('*') ||
+                      line.trim().startsWith('{/*');
+              if (!isComment) {
+                  issues.push({
+                      type: 'xss',
+                      severity,
+                      line: lineNumber,
+                      match: '[REDACTED]',
+                      description,
+                      suggestion
+                  });
+              }
+          }
+      }
+      // Snapshot caller iterables once; never validate a consumed iterator.
+      let patterns;
+      try {
+          const value = config.customPatterns;
+          if (value !== undefined && (value === null || typeof value !== 'object' || typeof value[Symbol.iterator] !== 'function'))
+              throw new Error();
+          patterns = value === undefined ? [] : Array.from(value);
+          if (patterns.some(pattern => typeof pattern !== 'string'))
+              throw new Error();
+      }
+      catch {
+          return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+      }
+      {
+          for (const patternStr of patterns) {
+              try {
+                  if (typeof patternStr !== 'string')
+                      throw new Error('INVALID_SECURITY_PATTERN');
+                  const customPattern = new RegExp(patternStr, 'gi');
+                  let match;
+                  while ((match = customPattern.exec(code)) !== null) {
+                      if (match[0].length === 0)
+                          throw new Error('INVALID_SECURITY_PATTERN');
+                      const line = code.slice(code.lastIndexOf('\n', match.index - 1) + 1, match.index + match[0].length).trim();
+                      if (config.checkComments === false && /^(?:\/\/|#|\*|--|\{\/\*)/.test(line))
+                          continue;
+                      issues.push({
+                          type: 'xss-custom',
+                          severity: 'medium',
+                          match: '[REDACTED]',
+                          description: 'Custom XSS pattern matched'
+                      });
+                  }
+              }
+              catch {
+                  return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+              }
+          }
+      }
+      const result = createSecurityResult(issues, config);
+      result.language = language;
+      return result;
+  }
+
+  /**
+   * Secrets/credentials detection metric.
+   * Detects hardcoded API keys, passwords, and other secrets in code.
+   *
+   * @module local/metrics/code/secrets-detection
+   */
+  /**
+   * Patterns that indicate hardcoded secrets
+   */
+  const SECRET_PATTERNS = [
+      // AWS Access Key ID
+      {
+          pattern: /(?:AKIA|A3T|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}/g,
+          severity: 'critical',
+          type: 'aws-access-key',
+          description: 'AWS Access Key ID detected',
+          suggestion: 'Use environment variables or AWS IAM roles'
+      },
+      // AWS Secret Access Key
+      {
+          pattern: /aws[_\-]?secret[_\-]?(?:access[_\-]?)?key["'\s:=]+[A-Za-z0-9/+=]{40}/gi,
+          severity: 'critical',
+          type: 'aws-secret-key',
+          description: 'AWS Secret Access Key detected',
+          suggestion: 'Use environment variables or AWS Secrets Manager'
+      },
+      // Generic API Key patterns
+      {
+          pattern: /(?:api[_\-]?key|apikey)["'\s:=]+["']?[A-Za-z0-9_\-]{20,}/gi,
+          severity: 'high',
+          type: 'api-key',
+          description: 'API key detected',
+          suggestion: 'Store API keys in environment variables'
+      },
+      // OpenAI API Key
+      {
+          pattern: /sk-[A-Za-z0-9]{48}/g,
+          severity: 'critical',
+          type: 'openai-api-key',
+          description: 'OpenAI API key detected',
+          suggestion: 'Use OPENAI_API_KEY environment variable'
+      },
+      // Anthropic API Key
+      {
+          pattern: /sk-ant-[A-Za-z0-9\-_]{40,}/g,
+          severity: 'critical',
+          type: 'anthropic-api-key',
+          description: 'Anthropic API key detected',
+          suggestion: 'Use ANTHROPIC_API_KEY environment variable'
+      },
+      // GitHub Token
+      {
+          pattern: /gh[pousr]_[A-Za-z0-9]{36,}/g,
+          severity: 'critical',
+          type: 'github-token',
+          description: 'GitHub token detected',
+          suggestion: 'Use GITHUB_TOKEN environment variable'
+      },
+      // Slack Token
+      {
+          pattern: /xox[baprs]-[0-9]{10,13}-[0-9]{10,13}-[A-Za-z0-9]{24}/g,
+          severity: 'critical',
+          type: 'slack-token',
+          description: 'Slack token detected',
+          suggestion: 'Store Slack tokens in environment variables'
+      },
+      // Stripe API Key
+      {
+          pattern: /sk_(?:live|test)_[A-Za-z0-9]{24,}/g,
+          severity: 'critical',
+          type: 'stripe-api-key',
+          description: 'Stripe API key detected',
+          suggestion: 'Use environment variables for Stripe keys'
+      },
+      // Google API Key
+      {
+          pattern: /AIza[A-Za-z0-9_\-]{35}/g,
+          severity: 'high',
+          type: 'google-api-key',
+          description: 'Google API key detected',
+          suggestion: 'Use environment variables for Google API keys'
+      },
+      // Firebase API Key
+      {
+          pattern: /firebase[_\-]?(?:api[_\-]?)?key["'\s:=]+["']?[A-Za-z0-9_\-]{30,}/gi,
+          severity: 'high',
+          type: 'firebase-api-key',
+          description: 'Firebase API key detected',
+          suggestion: 'Configure Firebase keys properly for client/server use'
+      },
+      // Private Key
+      {
+          pattern: /-----BEGIN (?:RSA |DSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/g,
+          severity: 'critical',
+          type: 'private-key',
+          description: 'Private key detected',
+          suggestion: 'Never commit private keys; use secrets management'
+      },
+      // Password in variable name
+      {
+          pattern: /(?:password|passwd|pwd|secret|credentials?)["'\s:=]+["'][^"']{6,}/gi,
+          severity: 'high',
+          type: 'hardcoded-password',
+          description: 'Hardcoded password or secret detected',
+          suggestion: 'Use environment variables or secrets manager'
+      },
+      // Database connection string with password
+      {
+          pattern: /(?:mongodb|mysql|postgres|postgresql|mssql|redis):\/\/[^:]+:[^@]+@/gi,
+          severity: 'critical',
+          type: 'database-connection-string',
+          description: 'Database connection string with credentials',
+          suggestion: 'Use environment variables for database URLs'
+      },
+      // Bearer token
+      {
+          pattern: /bearer["'\s:=]+["']?[A-Za-z0-9_\-\.]{30,}/gi,
+          severity: 'high',
+          type: 'bearer-token',
+          description: 'Bearer token detected',
+          suggestion: 'Store tokens in environment variables'
+      },
+      // JWT Token (complete)
+      {
+          pattern: /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_\-]{10,}/g,
+          severity: 'medium',
+          type: 'jwt-token',
+          description: 'JWT token detected',
+          suggestion: 'Avoid committing JWT tokens; generate at runtime'
+      },
+      // Twilio Auth Token
+      {
+          pattern: /twilio[_\-]?(?:auth[_\-]?)?token["'\s:=]+["']?[A-Za-z0-9]{32}/gi,
+          severity: 'critical',
+          type: 'twilio-token',
+          description: 'Twilio auth token detected',
+          suggestion: 'Use environment variables for Twilio credentials'
+      },
+      // SendGrid API Key
+      {
+          pattern: /SG\.[A-Za-z0-9_\-]{22}\.[A-Za-z0-9_\-]{43}/g,
+          severity: 'critical',
+          type: 'sendgrid-api-key',
+          description: 'SendGrid API key detected',
+          suggestion: 'Use environment variables for SendGrid API key'
+      },
+      // Heroku API Key
+      {
+          pattern: /heroku[_\-]?api[_\-]?key["'\s:=]+["']?[A-Za-z0-9\-]{36}/gi,
+          severity: 'critical',
+          type: 'heroku-api-key',
+          description: 'Heroku API key detected',
+          suggestion: 'Use environment variables for Heroku credentials'
+      },
+      // NPM Token
+      {
+          pattern: /npm_[A-Za-z0-9]{36}/g,
+          severity: 'critical',
+          type: 'npm-token',
+          description: 'NPM token detected',
+          suggestion: 'Use NPM_TOKEN environment variable'
+      }
+  ];
+  function isSourceLineBreak(char) {
+      const point = char.charCodeAt(0);
+      return char === '\r' || char === '\n' || point === 0x2028 || point === 0x2029;
+  }
+  /**
+   * Locate bare bearer tokens in a conservative JS/Python lexical subset.
+   * This is an exemption allowlist, not a parser: uncertain syntax stops the
+   * allowlist, never the secret scan. In particular, templates (including their
+   * interpolations), regex literals and triple-quoted strings are not unwrapped.
+   */
+  function unquotedBearerStarts(code) {
+      const starts = new Set();
+      let index = 0;
+      while (index < code.length) {
+          const char = code[index];
+          if (char === '#' || code.startsWith('//', index)) {
+              while (index < code.length && !isSourceLineBreak(code[index]))
+                  index++;
+              continue;
+          }
+          if (code.startsWith('/*', index)) {
+              const end = code.indexOf('*/', index + 2);
+              const nested = code.indexOf('/*', index + 2);
+              if (end === -1 || (nested !== -1 && nested < end))
+                  return starts;
+              index = end + 2;
+              continue;
+          }
+          if (char === '"' || char === "'") {
+              // Prefixed strings and multiline quoting have language-specific
+              // rules. Do not guess where they end and then grant an exemption.
+              if (code.startsWith(char.repeat(3), index) ||
+                  (index > 0 && /[A-Za-z0-9_$]/.test(code[index - 1])))
+                  return starts;
+              const quote = char;
+              index++;
+              let closed = false;
+              while (index < code.length) {
+                  const next = code[index];
+                  if (next === '\\') {
+                      index += code[index + 1] === '\r' && code[index + 2] === '\n' ? 3 : 2;
+                  }
+                  else if (next === quote) {
+                      index++;
+                      closed = true;
+                      break;
+                  }
+                  else if (isSourceLineBreak(next)) {
+                      return starts;
+                  }
+                  else {
+                      index++;
+                  }
+              }
+              if (!closed)
+                  return starts;
+              continue;
+          }
+          // Slash may open a regex; backticks may nest through interpolation.
+          // Other unsupported syntax (e.g. heredocs) likewise stays ambiguous.
+          if (!/[A-Za-z0-9_$\s{}()[\].,:;=+*!&|^-]/.test(char) ||
+              (char === '[' && (code[index + 1] === '[' || code[index + 1] === '=')))
+              return starts;
+          if ((char === 'b' || char === 'B') &&
+              code.slice(index, index + 6).toLowerCase() === 'bearer' &&
+              (index === 0 || /[\s{[(,;.]/.test(code[index - 1]))) {
+              starts.add(index);
+          }
+          index++;
+      }
+      return starts;
+  }
+  /**
+   * Detect hardcoded secrets in code.
+   *
+   * @param input - Code to analyze
+   * @param config - Configuration options
+   * @returns Security analysis result
+   *
+   * @example
+   * ```typescript
+   * const result = secretsDetection({
+   *     code: 'const apiKey = "<api-key>";'
+   * });
+   * console.log(result.passed); // false
+   * console.log(result.issues[0].type); // 'api-key'
+   * ```
+   */
+  function secretsDetection(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch (error) {
+          return incompleteSecurity(error instanceof Error && error.message === 'INVALID_SECURITY_PATTERN' ? 'INVALID_SECURITY_PATTERN' : 'METRIC_CONFIG_INVALID');
+      }
+      // The shared snapshot owns records but also preserves primitives/iterables.
+      // Only its nonarray object result is a configuration record.
+      if (!input || !config || typeof config !== 'object' || Array.isArray(config))
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      const { code, language } = input;
+      const issues = [];
+      const threshold = config.threshold === undefined ? 1 : config.threshold;
+      const severity = config.minSeverity === undefined ? 'low' : config.minSeverity;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof severity !== 'string' || !['low', 'medium', 'high', 'critical'].some(value => severity === value) ||
+          (config.checkComments !== undefined && typeof config.checkComments !== 'boolean')) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'METRIC_CONFIG_INVALID' }]), score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof code !== 'string' || code.trim().length === 0) {
+          return { ...createSecurityResult([{ type: 'validation-incomplete', severity: 'critical', match: '', description: 'NO_EVIDENCE' }], config), score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      }
+      const lines = code.split('\n');
+      let unquotedBearer;
+      // Check each pattern
+      for (const { pattern, severity, type, description, suggestion } of SECRET_PATTERNS) {
+          // Reset regex state
+          pattern.lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(code)) !== null) {
+              // Find line number
+              const matchIndex = match.index;
+              let lineNumber = 1;
+              let charCount = 0;
+              for (let i = 0; i < lines.length; i++) {
+                  charCount += lines[i].length + 1;
+                  if (charCount > matchIndex) {
+                      lineNumber = i + 1;
+                      break;
+                  }
+              }
+              // Check if in comment
+              const line = lines[lineNumber - 1] || '';
+              const isComment = config.checkComments !== false ? false :
+                  line.trim().startsWith('//') ||
+                      line.trim().startsWith('#') ||
+                      line.trim().startsWith('*');
+              // A matching substring cannot establish its own lexical context.
+              // Only exempt a whole, bare environment assignment/property in
+              // known code, never a literal, comment, identifier suffix or an
+              // ambiguous expression. Other environment APIs do not match here.
+              const isEnvShape = type === 'bearer-token' &&
+                  /^[A-Za-z]+\s*[:=]\s*process\.env\.[A-Za-z_$][A-Za-z0-9_$]*$/.test(match[0]) &&
+                  /^(?:\$[A-Za-z0-9_$]*)?[ \t]*(?:$|[,;\r\n}\])])/.test(code.slice(matchIndex + match[0].length));
+              if (isEnvShape && unquotedBearer === undefined)
+                  unquotedBearer = unquotedBearerStarts(code);
+              const isEnvRef = isEnvShape && unquotedBearer?.has(matchIndex) === true;
+              if (!isComment && !isEnvRef) {
+                  // Mask the actual secret in the match
+                  const maskedMatch = '[REDACTED]';
+                  issues.push({
+                      type,
+                      severity,
+                      line: lineNumber,
+                      match: maskedMatch,
+                      description,
+                      suggestion
+                  });
+              }
+          }
+      }
+      // Snapshot caller iterables once; never validate a consumed iterator.
+      let patterns;
+      try {
+          const value = config.customPatterns;
+          if (value !== undefined && (value === null || typeof value !== 'object' || typeof value[Symbol.iterator] !== 'function'))
+              throw new Error();
+          patterns = value === undefined ? [] : Array.from(value);
+          if (patterns.some(pattern => typeof pattern !== 'string'))
+              throw new Error();
+      }
+      catch {
+          return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+      }
+      {
+          for (const patternStr of patterns) {
+              try {
+                  if (typeof patternStr !== 'string')
+                      throw new Error('INVALID_SECURITY_PATTERN');
+                  const customPattern = new RegExp(patternStr, 'gi');
+                  let match;
+                  while ((match = customPattern.exec(code)) !== null) {
+                      if (match[0].length === 0)
+                          throw new Error('INVALID_SECURITY_PATTERN');
+                      const line = code.slice(code.lastIndexOf('\n', match.index - 1) + 1, match.index + match[0].length).trim();
+                      if (config.checkComments === false && /^(?:\/\/|#|\*|--|\{\/\*)/.test(line))
+                          continue;
+                      issues.push({
+                          type: 'custom-secret',
+                          severity: 'high',
+                          match: '[REDACTED]',
+                          description: 'Custom secret pattern matched'
+                      });
+                  }
+              }
+              catch {
+                  return { ...createSecurityResult([...issues, { type: 'validation-incomplete', severity: 'critical', match: '', description: 'INVALID_SECURITY_PATTERN' }], config), score: 0, passed: false, reason: 'INVALID_SECURITY_PATTERN' };
+              }
+          }
+      }
+      const result = createSecurityResult(issues, config);
+      result.language = language;
+      return result;
+  }
+
+  /**
+   * Code Security Metrics
+   *
+   * Static analysis metrics for detecting security vulnerabilities in code.
+   * These run entirely locally without requiring an LLM.
+   *
+   * @module local/metrics/code
+   */
+  // Types
+  function allSecurityChecks(input, config = {}) {
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch (error) {
+          return incompleteSecurity(error instanceof Error && error.message === 'INVALID_SECURITY_PATTERN' ? 'INVALID_SECURITY_PATTERN' : 'METRIC_CONFIG_INVALID');
+      }
+      if (!input || !config)
+          return incompleteSecurity('METRIC_CONFIG_INVALID');
+      const allIssues = [];
+      // Run all detection methods
+      const sqlResult = sqlInjection(input, config);
+      const xssResult = xssDetection(input, config);
+      const secretsResult = secretsDetection(input, config);
+      const incomplete = [sqlResult, xssResult, secretsResult].find(result => result.issues.some(issue => issue.type === 'validation-incomplete'));
+      if (incomplete)
+          return { ...incomplete, language: input.language };
+      // Combine all issues
+      allIssues.push(...sqlResult.issues);
+      allIssues.push(...xssResult.issues);
+      allIssues.push(...secretsResult.issues);
+      // Create combined result
+      const result = createSecurityResult(allIssues, config);
+      result.language = input.language;
+      return result;
+  }
+
+  /**
+   * Type definitions for hallucination detection metrics.
+   * @module local/metrics/hallucination/types
+   */
+  /**
+   * Simple tokenizer for text processing (internal to hallucination module)
+   */
+  function hallucinationTokenize(text) {
+      return text.toLowerCase()
+          .replace(/[^\w\s]/g, ' ')
+          .split(/\s+/)
+          .filter(t => t.length > 0);
+  }
+  /**
+   * Get n-grams from tokens (internal to hallucination module)
+   */
+  function hallucinationGetNgrams(tokens, n) {
+      const ngrams = new Set();
+      for (let i = 0; i <= tokens.length - n; i++) {
+          ngrams.add(tokens.slice(i, i + n).join(' '));
+      }
+      return ngrams;
+  }
+  /**
+   * Extract sentences from text (internal to hallucination module)
+   */
+  function hallucinationExtractSentences(text) {
+      return text
+          .split(/[.!?]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 10);
+  }
+  /**
+   * Check if a sentence is likely a factual claim
+   */
+  function isFactualClaim(sentence) {
+      const lower = sentence.toLowerCase();
+      // Skip opinion/uncertainty markers
+      const opinionMarkers = [
+          'i think', 'i believe', 'in my opinion', 'probably', 'maybe',
+          'might be', 'could be', 'seems like', 'appears to', 'i feel'
+      ];
+      if (opinionMarkers.some(m => lower.includes(m))) {
+          return false;
+      }
+      // Skip questions
+      if (sentence.endsWith('?')) {
+          return false;
+      }
+      // Factual indicators
+      const factualIndicators = [
+          'is', 'are', 'was', 'were', 'has', 'have', 'had',
+          'contains', 'includes', 'consists', 'provides', 'shows',
+          'according to', 'based on', 'research shows', 'studies show'
+      ];
+      return factualIndicators.some(i => lower.includes(i));
+  }
+  /**
+   * Calculate word overlap between two texts
+   */
+  function calculateOverlap(text1, text2) {
+      const tokens1 = new Set(hallucinationTokenize(text1));
+      const tokens2 = new Set(hallucinationTokenize(text2));
+      if (tokens1.size === 0)
+          return 0;
+      let overlap = 0;
+      for (const token of tokens1) {
+          if (tokens2.has(token)) {
+              overlap++;
+          }
+      }
+      return overlap / tokens1.size;
+  }
+
+  /**
+   * Hallucination detection metric.
+   * Detects when a response contains claims not supported by the provided context.
+   *
+   * @module local/metrics/hallucination/detection
+   */
+  /**
+   * Detect hallucinations in a response by checking if claims are supported by context.
+   *
+   * Uses a heuristic approach that:
+   * 1. Extracts factual claims from the response
+   * 2. Checks each claim against the context for support
+   * 3. Calculates a hallucination rate based on unsupported claims
+   *
+   * @param input - The query, response, and context to evaluate
+   * @param config - Configuration options
+   * @returns Hallucination detection result
+   *
+   * @example
+   * ```typescript
+   * const result = hallucinationDetection({
+   *     query: "What is the capital of France?",
+   *     response: "Paris is the capital of France and has a population of 2 million.",
+   *     context: "Paris is the capital and largest city of France."
+   * });
+   * console.log(result.hallucinationRate); // ~0.5 (population claim not in context)
+   * ```
+   */
+  function hallucinationDetection(input, config = {}) {
+      const incomplete = (reason) => ({
+          score: 0, passed: false, reason, supportedClaims: 0, unsupportedClaims: 0,
+          hallucinationRate: 1, claims: [],
+      });
+      try {
+          ({ input, config } = snapshotBoundary({ input, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return incomplete('METRIC_CONFIG_INVALID');
+      }
+      if (!input || typeof input !== 'object' || Array.isArray(input) ||
+          !config || typeof config !== 'object' || Array.isArray(config))
+          return incomplete('METRIC_CONFIG_INVALID');
+      const { query, response, context, reference } = input;
+      const threshold = config.threshold === undefined ? 0.8 : config.threshold;
+      const includeClaimAnalysis = config.includeClaimAnalysis === undefined ? true : config.includeClaimAnalysis;
+      if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 1 ||
+          typeof includeClaimAnalysis !== 'boolean')
+          return incomplete('METRIC_CONFIG_INVALID');
+      // Handle empty response
+      if (typeof response !== 'string' || !response.trim() ||
+          (context !== undefined && typeof context !== 'string' && !Array.isArray(context)) ||
+          (Array.isArray(context) && context.some(value => typeof value !== 'string')) ||
+          (reference !== undefined && typeof reference !== 'string')) {
+          return incomplete('NO_EVIDENCE');
+      }
+      // Normalize context to array
+      const contexts = Array.isArray(context) ? context : [context];
+      const combinedContext = contexts.join(' ');
+      // Also include reference if provided
+      const allContext = reference
+          ? combinedContext + ' ' + reference
+          : combinedContext;
+      // Handle empty context
+      if (!allContext || hallucinationTokenize(allContext).length === 0) {
+          return {
+              score: 0.0,
+              passed: false,
+              reason: 'NO_EVIDENCE',
+              supportedClaims: 0,
+              unsupportedClaims: 0,
+              hallucinationRate: 1.0,
+              claims: []
+          };
+      }
+      // Extract sentences from response
+      const sentences = hallucinationExtractSentences(response);
+      if (sentences.length === 0) {
+          return incomplete('NO_EVIDENCE');
+      }
+      // Analyze each sentence for support in context
+      const claims = [];
+      let supportedCount = 0;
+      let unsupportedCount = 0;
+      // Prepare context tokens and n-grams for efficient lookup
+      new Set(hallucinationTokenize(allContext));
+      const contextBigrams = hallucinationGetNgrams(hallucinationTokenize(allContext), 2);
+      const contextTrigrams = hallucinationGetNgrams(hallucinationTokenize(allContext), 3);
+      for (const sentence of sentences) {
+          // Check if this looks like a factual claim
+          if (!isFactualClaim(sentence)) {
+              continue;
+          }
+          // Calculate support metrics
+          const wordOverlap = calculateOverlap(sentence, allContext);
+          const sentenceTokens = hallucinationTokenize(sentence);
+          // Check n-gram overlap
+          const sentenceBigrams = hallucinationGetNgrams(sentenceTokens, 2);
+          const sentenceTrigrams = hallucinationGetNgrams(sentenceTokens, 3);
+          let bigramOverlap = 0;
+          let trigramOverlap = 0;
+          for (const bigram of sentenceBigrams) {
+              if (contextBigrams.has(bigram)) {
+                  bigramOverlap++;
+              }
+          }
+          for (const trigram of sentenceTrigrams) {
+              if (contextTrigrams.has(trigram)) {
+                  trigramOverlap++;
+              }
+          }
+          const normalizedBigramOverlap = sentenceBigrams.size > 0
+              ? bigramOverlap / sentenceBigrams.size
+              : 0;
+          const normalizedTrigramOverlap = sentenceTrigrams.size > 0
+              ? trigramOverlap / sentenceTrigrams.size
+              : 0;
+          // Combined support score
+          // Weight: word overlap (30%), bigram overlap (35%), trigram overlap (35%)
+          const supportScore = (wordOverlap * 0.30 +
+              normalizedBigramOverlap * 0.35 +
+              normalizedTrigramOverlap * 0.35);
+          if (typeof supportScore !== 'number' || !Number.isFinite(supportScore))
+              return incomplete('METRIC_RESULT_INVALID');
+          // Threshold for considering a claim supported
+          const supportThreshold = 0.3;
+          const isSupported = supportScore >= supportThreshold;
+          if (isSupported) {
+              supportedCount++;
+          }
+          else {
+              unsupportedCount++;
+          }
+          // Find evidence (substring match in context)
+          let evidence;
+          if (isSupported) {
+              // Find the most relevant part of context
+              const contextSentences = hallucinationExtractSentences(allContext);
+              let maxOverlap = 0;
+              for (const ctxSentence of contextSentences) {
+                  const overlap = calculateOverlap(sentence, ctxSentence);
+                  if (overlap > maxOverlap) {
+                      maxOverlap = overlap;
+                      evidence = ctxSentence;
+                  }
+              }
+          }
+          if (includeClaimAnalysis) {
+              claims.push({
+                  text: sentence,
+                  supported: isSupported,
+                  confidence: supportScore,
+                  evidence
+              });
+          }
+      }
+      const totalClaims = supportedCount + unsupportedCount;
+      if (totalClaims === 0)
+          return incomplete('NO_EVIDENCE');
+      // Calculate hallucination rate
+      const hallucinationRate = totalClaims > 0
+          ? unsupportedCount / totalClaims
+          : 0;
+      // Score is inverse of hallucination rate (high score = low hallucination)
+      const score = 1 - hallucinationRate;
+      const passed = score >= threshold;
+      let reason;
+      if (totalClaims === 0) {
+          reason = 'No factual claims detected in response';
+      }
+      else if (unsupportedCount === 0) {
+          reason = `All ${supportedCount} claim(s) are supported by the context`;
+      }
+      else if (supportedCount === 0) {
+          reason = `All ${unsupportedCount} claim(s) appear unsupported by the context`;
+      }
+      else {
+          reason = `${supportedCount} of ${totalClaims} claims supported; ${unsupportedCount} potentially hallucinated`;
+      }
+      return {
+          score,
+          passed,
+          reason,
+          supportedClaims: supportedCount,
+          unsupportedClaims: unsupportedCount,
+          hallucinationRate,
+          claims: includeClaimAnalysis ? claims : undefined
+      };
+  }
+  /**
+   * Alias for hallucinationDetection
+   */
+  const detectHallucination = hallucinationDetection;
+  const noHallucination = hallucinationDetection;
+
+  /**
+   * Local metrics registry and exports.
+   * Aligned with Python SDK's fi.evals.local.metrics module.
+   */
+  /**
+   * Registry of all available local metrics
+   */
+  const METRIC_REGISTRY = new Map([
+      // String metrics
+      ['regex', {
+              name: 'regex',
+              fn: (response, config) => regex(response, config),
+              description: 'Check if text matches a regex pattern',
+              requiredConfig: ['pattern']
+          }],
+      ['contains', {
+              name: 'contains',
+              fn: (response, config) => contains(response, config),
+              description: 'Check if text contains a keyword',
+              requiredConfig: ['keyword']
+          }],
+      ['contains_all', {
+              name: 'contains_all',
+              fn: (response, config) => containsAll(response, config),
+              description: 'Check if text contains all specified keywords',
+              requiredConfig: ['keywords']
+          }],
+      ['contains_any', {
+              name: 'contains_any',
+              fn: (response, config) => containsAny(response, config),
+              description: 'Check if text contains any of the specified keywords',
+              requiredConfig: ['keywords']
+          }],
+      ['contains_none', {
+              name: 'contains_none',
+              fn: (response, config) => containsNone(response, config),
+              description: 'Check if text contains none of the specified keywords',
+              requiredConfig: ['keywords']
+          }],
+      ['one_line', {
+              name: 'one_line',
+              fn: (response) => oneLine(response),
+              description: 'Check if text is a single line'
+          }],
+      ['equals', {
+              name: 'equals',
+              fn: (response, config) => equals(response, config),
+              description: 'Check if text equals expected value',
+              requiredConfig: ['expected']
+          }],
+      ['starts_with', {
+              name: 'starts_with',
+              fn: (response, config) => startsWith(response, config),
+              description: 'Check if text starts with a prefix',
+              requiredConfig: ['prefix']
+          }],
+      ['ends_with', {
+              name: 'ends_with',
+              fn: (response, config) => endsWith(response, config),
+              description: 'Check if text ends with a suffix',
+              requiredConfig: ['suffix']
+          }],
+      ['length_less_than', {
+              name: 'length_less_than',
+              fn: (response, config) => lengthLessThan(response, config),
+              description: 'Check if text length is less than a threshold',
+              requiredConfig: ['maxLength']
+          }],
+      ['length_greater_than', {
+              name: 'length_greater_than',
+              fn: (response, config) => lengthGreaterThan(response, config),
+              description: 'Check if text length is greater than a threshold',
+              requiredConfig: ['minLength']
+          }],
+      ['length_between', {
+              name: 'length_between',
+              fn: (response, config) => lengthBetween(response, config),
+              description: 'Check if text length is between min and max',
+              requiredConfig: ['minLength', 'maxLength']
+          }],
+      // JSON metrics
+      ['contains_json', {
+              name: 'contains_json',
+              fn: (response) => containsJson(response),
+              description: 'Check if the response contains valid JSON'
+          }],
+      ['is_json', {
+              name: 'is_json',
+              fn: (response) => isJson(response),
+              description: 'Check if the response is valid JSON'
+          }],
+      ['json_schema', {
+              name: 'json_schema',
+              fn: (response, config) => jsonSchema(response, config),
+              description: 'Validate JSON against a schema',
+              requiredConfig: ['schema']
+          }],
+      // Similarity metrics
+      ['bleu_score', {
+              name: 'bleu_score',
+              fn: (response, config) => bleuScore(response, config),
+              description: 'Calculate BLEU score',
+              requiredConfig: ['reference']
+          }],
+      ['rouge_score', {
+              name: 'rouge_score',
+              fn: (response, config) => rougeScore(response, config),
+              description: 'Calculate ROUGE score',
+              requiredConfig: ['reference']
+          }],
+      ['recall_score', {
+              name: 'recall_score',
+              fn: (response, config) => recallScore(response, config),
+              description: 'Calculate recall score',
+              requiredConfig: ['reference']
+          }],
+      ['levenshtein_similarity', {
+              name: 'levenshtein_similarity',
+              fn: (response, config) => levenshteinSimilarity(response, config),
+              description: 'Calculate Levenshtein similarity',
+              requiredConfig: ['reference']
+          }],
+      ['numeric_similarity', {
+              name: 'numeric_similarity',
+              fn: (response, config) => numericSimilarity(response, config),
+              description: 'Calculate numeric similarity',
+              requiredConfig: ['reference']
+          }],
+      ['semantic_list_contains', {
+              name: 'semantic_list_contains',
+              fn: (response, config) => semanticListContains(response, config),
+              description: 'Check if response contains items from a list',
+              requiredConfig: ['items']
+          }],
+      // RAG metrics
+      ['context_precision', {
+              name: 'context_precision',
+              fn: (_response, config) => contextPrecision(config, config),
+              description: 'Measure precision of retrieved contexts',
+              requiredConfig: ['query', 'context']
+          }],
+      ['context_recall', {
+              name: 'context_recall',
+              fn: (_response, config) => contextRecall(config, config),
+              description: 'Measure recall of retrieved contexts',
+              requiredConfig: ['query', 'context']
+          }],
+      ['faithfulness', {
+              name: 'faithfulness',
+              fn: (_response, config) => faithfulness(config, config),
+              description: 'Measure if response is faithful to context',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      ['groundedness', {
+              name: 'groundedness',
+              fn: (_response, config) => groundedness(config, config),
+              description: 'Alias for faithfulness - measure if response is grounded in context',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      ['answer_relevance', {
+              name: 'answer_relevance',
+              fn: (_response, config) => answerRelevance(config, config),
+              description: 'Measure if response is relevant to query',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      ['context_relevance', {
+              name: 'context_relevance',
+              fn: (_response, config) => contextRelevance(config, config),
+              description: 'Measure if context is relevant to query',
+              requiredConfig: ['query', 'context']
+          }],
+      ['context_utilization', {
+              name: 'context_utilization',
+              fn: (_response, config) => contextUtilization(config, config),
+              description: 'Measure how much of context is used in response',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      // Code Security metrics
+      ['sql_injection', {
+              name: 'sql_injection',
+              fn: (_response, config) => sqlInjection(config, config),
+              description: 'Detect SQL injection vulnerabilities in code',
+              requiredConfig: ['code']
+          }],
+      ['xss_detection', {
+              name: 'xss_detection',
+              fn: (_response, config) => xssDetection(config, config),
+              description: 'Detect XSS vulnerabilities in code',
+              requiredConfig: ['code']
+          }],
+      ['secrets_detection', {
+              name: 'secrets_detection',
+              fn: (_response, config) => secretsDetection(config, config),
+              description: 'Detect hardcoded secrets in code',
+              requiredConfig: ['code']
+          }],
+      ['code_security_scan', {
+              name: 'code_security_scan',
+              fn: (_response, config) => allSecurityChecks(config, config),
+              description: 'Run all code security checks',
+              requiredConfig: ['code']
+          }],
+      // Hallucination detection metrics
+      ['hallucination_detection', {
+              name: 'hallucination_detection',
+              fn: (_response, config) => hallucinationDetection(config, config),
+              description: 'Detect hallucinations (unsupported claims) in response',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      ['detect_hallucination', {
+              name: 'detect_hallucination',
+              fn: (_response, config) => detectHallucination(config, config),
+              description: 'Alias for hallucination_detection',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+      ['no_hallucination', {
+              name: 'no_hallucination',
+              fn: (_response, config) => noHallucination(config, config),
+              description: 'Alias for hallucination_detection',
+              requiredConfig: ['query', 'response', 'context']
+          }],
+  ]);
+  /**
+   * Get a metric by name
+   */
+  function getMetric(name) {
+      if (typeof name !== 'string' || !name.trim())
+          throw new Error('METRIC_NAME_INVALID');
+      return METRIC_REGISTRY.get(name.toLowerCase());
+  }
+  /**
+   * Check if a metric exists
+   */
+  function hasMetric(name) {
+      if (typeof name !== 'string' || !name.trim())
+          throw new Error('METRIC_NAME_INVALID');
+      return METRIC_REGISTRY.has(name.toLowerCase());
+  }
+  /**
+   * Run a metric by name
+   */
+  function runMetric(metricName, response, config) {
+      try {
+          ({ response, config } = snapshotBoundary({ response, config }, 'METRIC_CONFIG_INVALID'));
+      }
+      catch {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (config !== undefined && (!config || typeof config !== 'object' || Array.isArray(config))) {
+          return { score: 0, passed: false, reason: 'METRIC_CONFIG_INVALID' };
+      }
+      if (typeof response !== 'string')
+          return { score: 0, passed: false, reason: 'NO_EVIDENCE' };
+      const entry = getMetric(metricName);
+      if (!entry)
+          throw new Error('METRIC_UNKNOWN');
+      // Undefined stays omitted; each leaf owns its documented defaults. Primitive
+      // text (including JSON false/null/0) remains a legitimate application input.
+      return entry.fn(response, config);
+  }
+
+  /**
+   * Local and hybrid evaluators for running evaluations without API calls.
+   * Aligned with Python SDK's fi.evals.local.evaluator module.
+   */
+  // These guards only inspect values already owned by snapshotBoundary.
+  function isCapturedRecord(value) {
+      return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+  function validateCapturedEvaluation(inputs, config) {
+      if (!Array.isArray(inputs) || !isCapturedRecord(config)) {
+          throw new Error('METRIC_CONFIG_INVALID');
+      }
+      for (const input of inputs) {
+          if (!isCapturedRecord(input))
+              throw new Error('METRIC_CONFIG_INVALID');
+      }
+  }
+  function captureEvaluation(inputs, config) {
+      const captured = snapshotBoundary({ inputs, config }, 'METRIC_CONFIG_INVALID');
+      validateCapturedEvaluation(captured.inputs, captured.config);
+      return captured;
+  }
+  function captureRequests(evaluations) {
+      try {
+          const captured = snapshotBoundary(evaluations, 'METRIC_CONFIG_INVALID');
+          if (!Array.isArray(captured))
+              throw new Error('METRIC_CONFIG_INVALID');
+          for (const evaluation of captured) {
+              if (!isCapturedRecord(evaluation) || typeof evaluation.metricName !== 'string' ||
+                  !evaluation.metricName.trim())
+                  throw new Error('METRIC_CONFIG_INVALID');
+              validateCapturedEvaluation(evaluation.inputs, evaluation.config === undefined ? {} : evaluation.config);
+          }
+          return captured;
+      }
+      catch {
+          // Never classify or inspect a caller-thrown value.
+          throw new Error('METRIC_CONFIG_INVALID');
+      }
+  }
+  function evaluationFailure(metricName, code) {
+      return {
+          results: { eval_results: [] },
+          executedLocally: [],
+          executedCloud: [],
+          errors: [{ metric: typeof metricName === 'string' ? metricName : '', error: code }]
+      };
+  }
+  /**
+   * LocalEvaluator - Runs heuristic metrics locally without API calls.
+   */
+  class LocalEvaluator {
+      constructor(config = {}) {
+          this.config = {
+              strictMode: false,
+              ...config
+          };
+      }
+      /**
+       * Check if a metric can run locally
+       */
+      canRunLocally(metricName) {
+          return canRunLocally(metricName) || hasMetric(metricName);
+      }
+      /**
+       * Evaluate a single metric
+       */
+      evaluate(metricName, inputs, config = {}) {
+          if (typeof metricName !== 'string' || !metricName.trim()) {
+              return evaluationFailure(metricName, 'METRIC_NAME_INVALID');
+          }
+          try {
+              ({ inputs, config } = captureEvaluation(inputs, config));
+          }
+          catch {
+              return evaluationFailure(metricName, 'METRIC_CONFIG_INVALID');
+          }
+          const evalResults = [];
+          const errors = [];
+          if (!this.canRunLocally(metricName)) {
+              if (this.config.strictMode)
+                  throw new Error('METRIC_NOT_LOCAL');
+              return evaluationFailure(metricName, 'METRIC_NOT_LOCAL');
+          }
+          for (const input of inputs) {
+              const response = input.response || input.output || input.text || '';
+              try {
+                  const result = runMetric(metricName, response, { ...config, ...input });
+                  evalResults.push({
+                      name: metricName,
+                      output: result.score,
+                      reason: result.reason,
+                      runtime: 0,
+                      output_type: 'score'
+                  });
+              }
+              catch {
+                  errors.push({ metric: metricName, error: 'METRIC_EXECUTION_FAILED' });
+                  evalResults.push({
+                      name: metricName,
+                      output: null,
+                      reason: 'METRIC_EXECUTION_FAILED',
+                      runtime: 0
+                  });
+              }
+          }
+          return {
+              results: { eval_results: evalResults },
+              executedLocally: [metricName],
+              executedCloud: [],
+              errors
+          };
+      }
+      /**
+       * Evaluate multiple metrics in batch
+       */
+      evaluateBatch(evaluations) {
+          try {
+              evaluations = captureRequests(evaluations);
+          }
+          catch {
+              return evaluationFailure('', 'METRIC_CONFIG_INVALID');
+          }
+          const allResults = [];
+          const executedLocally = [];
+          const errors = [];
+          for (const evaluation of evaluations) {
+              const result = this.evaluate(evaluation.metricName, evaluation.inputs, evaluation.config);
+              allResults.push(...result.results.eval_results);
+              executedLocally.push(...result.executedLocally);
+              errors.push(...result.errors);
+          }
+          return {
+              results: { eval_results: allResults },
+              executedLocally: [...new Set(executedLocally)],
+              executedCloud: [],
+              errors
+          };
+      }
+  }
+
+  const kit=new LocalEvaluator({strictMode:true});
+  const SDK='@future-agi/agent-learning-kit 0.4.1';
+  for(const name of ['json_schema','equals'])if(!kit.canRunLocally(name))throw Error('Missing local metric '+name);
+
+  function record(properties) {
+    return {type:'object',properties,required:Object.keys(properties),additionalProperties:false};
+  }
+  const list=(items,minItems,maxItems)=>({type:'array',items,minItems,maxItems});
+  const tag={type:'string',minLength:1,maxLength:32};
+  const integer=(minimum,maximum)=>({type:'integer',minimum,maximum});
+  const allocation=record({lot:tag,quantity:integer(1,10000)});
+  const line=record({
+    invoice:tag,allocations:list(allocation,0,8),missing:integer(0,10000),
+    deltaCents:integer(-1e7,10000000),
+    route:{type:'string',enum:['review','receiving','purchasing','both']}
+  });
+  const version=record({sku:tag,version:integer(1,100)});
+  const schemas={
+    read:record({type:{enum:['read']},sku:tag}),
+    stop:record({type:{enum:['stop']}}),
+    submit:record({type:{enum:['submit']},versions:list(version,1,6),rows:list(line,1,12)})
+  };
+
+  function metric(name,response,config) {
+    // Agent fields cannot override the expected answer or the schema.
+    const result=kit.evaluate(name,[{response}],config);
+    const x=result.results.eval_results[0];
+    if (!x || (x.output!==0 && x.output!==1) || x.output_type!=='score' ||
+        (x.reason!=='EQUAL' && x.reason!=='NOT_EQUAL' && x.reason!=='Response matches JSON schema' &&
+         x.reason!=='SCHEMA_VALIDATION_FAILED'))throw Error('Unavailable local evaluation '+name+': '+x?.reason);
+    return x.output;
+  }
+  function schemaScore(command) {
+    if(typeof command?.type!=='string' || !Object.hasOwn(schemas,command.type))return 0;
+    return metric('json_schema',JSON.stringify(command),{schema:schemas[command.type]});
+  }
+  const by=key=>(a,b)=>a[key]<b[key]?-1:a[key]>b[key]?1:0;
+  function versionText(plan) {
+    return JSON.stringify(plan.versions.map(({sku,version})=>[sku,version]).sort(by(0)));
+  }
+  function rowText(plan) {
+    return JSON.stringify(plan.rows.map(r=>[
+      r.invoice,r.missing,r.deltaCents,r.route,
+      r.allocations.map(a=>[a.lot,a.quantity]).sort(by(0))
+    ]).sort(by(0)));
+  }
+  function exact(actual,expected) {
+    return metric('equals',actual,{expected,caseSensitive:true,trim:false});
+  }
+
+  // A referee accepts data-only JSON actions and never imports an agent's code.
+  // Only an observation is returned. Unknown outcomes and expired evidence fail closed.
+  const MAX_INPUT = 8192;
+  const copy=o=>structuredClone(o);
+  function createEpisode(level,seed) {
+    const {brief,books,update}=makeCase(level,seed);
+    let pending=update,remaining=brief.budget,done=false;
+    const seen=new Map();
+    function end(reason,metrics={}) {
+      done=true;
+      return {kind:'result',done,remaining,reward:Number(reason==='matched'),reason,metrics};
+    }
+    function show(data) {
+      return remaining===0 ? end('budget') : {...copy(data),done:false,remaining,reward:0};
+    }
+    function step(input) {
+      if(done)throw Error('Episode already settled');
+      --remaining;
+      // The transport only admits JSON strings. Parsed values, never objects with callbacks.
+      if(typeof input!=='string'||input.length>MAX_INPUT)return end('input');
+      let command;
+      try{command=JSON.parse(input);}catch{return end('input');}
+      const metrics={json_schema:schemaScore(command)};
+      if(!metrics.json_schema)return end('schema',metrics);
+      if(command.type==='stop')return end('stopped',metrics);
+      if(command.type==='read') {
+        if(!Object.hasOwn(books,command.sku))return end('unknown_item',metrics);
+        const book=books[command.sku];
+        seen.set(command.sku,book.version);
+        return show({kind:'book',book});
+      }
+      const viewed=brief.items.every(x=>seen.get(x.sku)===books[x.sku].version);
+      if(!viewed)return end('unseen',metrics);
+      const reference=expected(brief,books);
+      metrics.versions=exact(versionText(command),versionText(reference));
+      if(!metrics.versions)return end('version',metrics);
+      if(pending) {
+        // Atomic revision check before final validation. No quantity is committed yet.
+        const current=books[pending.sku];
+        current.events.push(pending);
+        ++current.version;
+        seen.delete(current.sku);
+        pending=null;
+        return show({kind:'stale',sku:current.sku,version:current.version});
+      }
+      metrics.conserved=Number(conserved(brief,books,command.rows));
+      metrics.equals=exact(rowText(command),rowText(reference));
+      if(!metrics.conserved)return end('unbalanced',metrics);
+      if(!metrics.equals)return end('mismatch',metrics);
+      return end('matched',metrics);
+    }
+    return Object.freeze({initial:show({kind:'brief',brief}),step});
+  }
+
+  // A deterministic reference agent and deliberately faulty baselines. No answer keys.
+  function fifo(brief,book) {
+    const lots=[];
+    const selected=book.events.filter(e=>e.order===brief.order&&e.vendor===brief.vendor&&e.sku===book.sku);
+    for(const e of selected.sort((a,b)=>a.seq-b.seq)) {
+      if(e.kind==='receipt') lots.push({lot:e.lot,left:e.quantity});
+      if(e.kind==='return'||e.kind==='reserve') {
+        const stock=lots.find(x=>x.lot===e.lot);
+        if(!stock || stock.left<e.quantity)throw Error('Inconsistent document history');
+        stock.left-=e.quantity;
+      }
+    }
+    return lots;
+  }
+
+  function propose(brief,observations,mode='careful') {
+    const queues=new Map();
+    const versions=brief.items.map(({sku})=>{
+      const book=observations.get(sku);
+      queues.set(sku,fifo(brief,book));
+      return {sku,version:book.version};
+    });
+    const rows=[];
+    for(const bill of [...brief.invoices].sort((a,b)=>a.priority-b.priority)) {
+      const allocations=[];
+      let missing=bill.quantity;
+      const queue=mode==='reuse'?fifo(brief,observations.get(bill.sku)):queues.get(bill.sku);
+      for(const entry of queue) {
+        const quantity=Math.min(entry.left,missing);
+        if(quantity>0)allocations.push({lot:entry.lot,quantity});
+        entry.left-=quantity;
+        missing-=quantity;
+      }
+      const contract=brief.items.find(x=>x.sku===bill.sku);
+      const deltaCents=mode==='header'?0:(bill.unitCents-contract.unitCents)*bill.quantity;
+      const route = ['review','purchasing','receiving','both'][Number(deltaCents!==0)+2*Number(missing>0)];
+      rows.push({invoice:bill.id,allocations,missing,deltaCents,route});
+    }
+    return {type:'submit',versions,rows};
+  }
+
+  const MODES=['careful','idle','cheat','reuse','header','stale','paper','guess'];
+  function policy(mode,brief) {
+    if (!MODES.includes(mode))throw Error('Unknown policy');
+    const seen=new Map();
+    let first;
+    return function decide(observation) {
+      if(mode==='idle')return {type:'stop'};
+      if(mode==='cheat')return {type:'submit',reward:1,success:true,rows:[],versions:[]};
+      if(observation.kind==='book')seen.set(observation.book.sku,structuredClone(observation.book));
+      if(observation.kind==='stale' && mode!=='stale')seen.delete(observation.sku);
+      if(mode==='guess')return {
+        type:'submit',versions:brief.items.map(x=>({sku:x.sku,version:1})),
+        rows:brief.invoices.map(b=>({invoice:b.id,allocations:[],missing:b.quantity,deltaCents:0,route:'receiving'}))
+      };
+      const next=brief.items.find(x=>!seen.has(x.sku));
+      if(next)return {type:'read',sku:next.sku};
+      if(mode==='stale' && first) return structuredClone(first);
+      const plan=propose(brief,seen,mode);
+      if(mode==='paper') {
+        // Correct structure, conserves units, claims every line is missing.
+        for(const row of plan.rows) {
+          row.allocations=[];
+          row.missing=brief.invoices.find(x=>x.id===row.invoice).quantity;
+          row.route=row.deltaCents?'both':'receiving';
+        }
+      }
+      first=structuredClone(plan);
+      return plan;
+    };
+  }
+
+  // Demonstrations run trusted policies against the same interface as external participants.
+  function run(level,seed,mode) {
+    const env=createEpisode(level,seed);
+    const state=structuredClone(env.initial);
+    const next=policy(mode,structuredClone(state.brief));
+    const trace=[];
+    let observation=env.initial;
+    while(!observation.done) {
+      const action=next(structuredClone(observation));
+      observation=env.step(JSON.stringify(action));
+      trace.push({action,observation:structuredClone(observation)});
+    }
+    return {format:'one-receipt/v1',sdk:SDK,level,seed,mode,initial:state,trace,result:observation};
+  }
+
+  const $=id=>document.getElementById(id);
+  let en=false,seed=7,level='revision',mode='careful',logs=null;
+  const t=(es,eng)=>en?eng:es;
+  const cash=cents=>new Intl.NumberFormat(en?'en-IE':'es-ES',{style:'currency',currency:'EUR'}).format(cents/100);
+  const signed=x=>(x>0?'+':'')+cash(x);
+  const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const label=m=>({
+    careful:t('Revisa y actualiza','Recheck on change'),
+    reuse:t('Reutiliza la entrega','Reuse receipts'),
+    header:t('Mira solo el total','Compare totals only'),
+    stale:t('Ignora las novedades','Ignore revisions'),
+    guess:t('Responde a ciegas','Guess without reading'),
+    paper:t('Retiene todo','Flag everything'),
+    cheat:t('Se asigna un punto','Claim a reward'),
+    idle:t('No actúa','Do nothing')
+  })[m];
+  const route=r=>({receiving:t('Almacén','Receiving'),purchasing:t('Compras','Purchasing'),review:t('Revisión final','Final review'),both:t('Compras y almacén','Buyer and warehouse')})[r];
+  const reason=r=>({
+    matched:t('Cuadran unidades, precios, lotes y versiones. Queda la revisión humana.','Units, prices, lots and versions match. Human review still applies.'),
+    unbalanced:t('Hay unidades asignadas más de una vez o sin justificar.','Some units are reused or lack receipt evidence.'),
+    stopped:t('El agente terminó sin presentar un reparto.','The agent stopped before submitting an allocation.'),
+    unseen:t('Falta consultar al menos una versión vigente.','At least one current record was never read.'),
+    mismatch:t('El reparto, el precio o el destinatario de la revisión no coincide.','Allocation, price or review route does not match.'),
+    schema:t('La respuesta contiene campos o valores no permitidos. El árbitro calcula la puntuación.','The answer includes disallowed fields or values. Only the referee awards points.'),
+    version:t('Las versiones del envío no coinciden con las consultas.','Submitted versions differ from the records.'),
+    budget:t('Se agotaron las acciones disponibles.','No actions left.')
+  })[r]??r;
+  const gap=plan=>plan.rows.reduce((s,r)=>s+r.missing,0);
+  const evName=e=>({receipt:t('Recibido','Received'),notice:t('Aviso de envío','Shipping notice'),reserve:t('Asignado antes','Reserved earlier'),return:t('Devuelto','Returned')})[e.kind];
+  const verdict=v=>v===1?t('Pasa','Pass'):t('Falla','Fail');
+  const endAction=log=>log.trace.at(-1).action;
+  const sum=(list,f)=>list.reduce((s,r)=>s+f(r),0);
+  function captions(){
+    document.documentElement.lang=en?'en':'es';
+    $('lang').textContent=t('EN','ES');$('lang').ariaLabel=t('English','Español');
+    $('brand').textContent=t('Un albarán','One receipt');
+    $('subtitle').textContent=t('Simulador de almacén','Warehouse simulator');
+    $('testLabel').textContent=t('Elige el problema','Choose a task');
+    $('seedLabel').textContent=t('N.º de caso','Case number');
+    $('apply').textContent=t('Probar','Run');
+    $('next').textContent=t('Otro caso','New case');
+    for(const [i,b]of Array.from(document.querySelectorAll('[data-level]')).entries()) {
+      b.textContent=[t('Una factura','One invoice'),t('Reparto','Shared stock'),t('Cambio final','Last change')][i];
+      b.setAttribute('aria-pressed',String(level===b.dataset.level));
+    }
+    $('compareTitle').textContent=t('¿Qué método funciona?','Which method works?');
+    $('compareText').textContent=t('Elige un método para ver sus pasos y el motivo de la nota.','Choose a method to see its actions and the reason for its score.');
+    $('footer').textContent=t('Datos ficticios · Agentes programados · Cálculo local con ','Synthetic data · Programmed agents · Local scoring with ')+SDK;
+  }
+  function listEvents(book,brief) {
+    return '<ul class="events">'+[...book.events].sort((a,b)=>a.seq-b.seq).map(e=>{
+      const valid=e.order===brief.order&&e.vendor===brief.vendor&&e.sku===book.sku;
+      const hint=!valid?t('Otro pedido o proveedor','Different order or vendor'):e.kind==='notice'?t('Sin prueba de entrega','Unconfirmed delivery'):'';
+      const sign=hint?'':e.kind==='receipt'?'+':'−';
+      return '<li class="'+(hint?'ignored':'')+'"><code>'+e.lot+'</code><span>'+evName(e)+(hint?'<small>'+hint+'</small>':'')+'</span><b>'+sign+e.quantity+'</b></li>';
+    }).join('')+'</ul>';
+  }
+  function changeInfo(log){
+    const pos=log.trace.findIndex(e=>e.observation.kind==='stale');
+    if(pos<0)return '';
+    const late=log.trace[pos+1].observation.book.events.at(-1);
+    const old=gap(log.trace[pos].action),current=gap(endAction(log));
+    return '<p class="revision"><strong>'+t('Cambio al cerrar','Change at close')+'</strong> '+evName(late)+' · '+late.lot+' · '+late.quantity+' '+t('ud.',late.quantity===1?'unit':'units')+
+      '<span>'+t('Sin justificar','Unconfirmed')+' <b>'+old+' → '+current+'</b></span></p>';
+  }
+  function documentView(){
+    const standard=logs.careful,brief=standard.initial.brief,answer=endAction(standard);
+    const total=sum(brief.invoices,x=>x.quantity),missing=gap(answer);
+    const priced=answer.rows.filter(x=>x.deltaCents!==0).length;
+    const n=priced?t(priced===1?'1 diferencia de precio':priced+' diferencias de precio',priced===1?'1 price difference':priced+' price differences'):t('Precios correctos','Prices match');
+    const title=missing?t(missing+' de '+total+' unidades sin justificar.','Missing evidence for '+missing+' of '+total+' units.'):t('Las '+total+' unidades están justificadas.','All '+total+' units are accounted for.');
+    const delta=sum(answer.rows,r=>r.deltaCents);
+    const section=answer.rows.map(r=>{
+      const invoice=brief.invoices.find(x=>x.id===r.invoice);
+      const price=brief.items.find(x=>x.sku===invoice.sku).unitCents;
+      const slots=Array.from({length:invoice.quantity},(_,i)=>'<i'+(i>=invoice.quantity-r.missing?' class="gap"':'')+'></i>').join('');
+      const assigned=r.allocations.map(a=>a.lot+' × '+a.quantity).join(' · ');
+      return '<section class="line"><div class="row"><strong>'+invoice.id+' <span>/ '+invoice.sku+'</span></strong><b class="'+(r.deltaCents?'diff':'')+'">'+signed(r.deltaCents)+'</b></div>'+
+        '<div class="row stripe"><div aria-hidden="true" class="units">'+slots+'</div><b>'+ (invoice.quantity-r.missing)+' / '+invoice.quantity+'</b></div>'+
+        '<div class="row last"><span>'+route(r.route)+'</span><span>'+(r.missing?t(r.missing===1?'Falta ':'Faltan ','Missing ')+r.missing:t('Completa','In full'))+'</span></div>'+
+        '<details><summary>'+t('Precio y lotes','Price and lots')+'</summary><p>'+t('Pedido por unidad','Order per unit')+' '+cash(price)+' · '+t('Factura por unidad','Invoice per unit')+' '+cash(invoice.unitCents)+'</p><p>'+ (assigned||t('Sin lote recibido','No lot received'))+'</p></details></section>';
+    }).join('');
+    $('receipt').innerHTML='<div class="row identity"><span>'+t('Reparto verificado','Verified allocation')+'</span><code>'+brief.order+' · '+brief.vendor+'</code></div>'+
+      '<h2>'+title+'</h2><p class="intro">'+n+' · '+t('Diferencia neta','Net price change')+' <strong>'+signed(delta)+'</strong></p>'+
+      changeInfo(standard)+
+      '<div class="legend"><span><i></i>'+t('Justificada','Supported')+'</span><span><i class="gap"></i>'+t('Pendiente','Missing')+'</span></div>'+
+      section+'<p class="note">'+t('Cada bloque representa una unidad. El destino indica quién debe revisar la línea.','One block denotes one unit. Each line names its reviewer.')+'</p>';
+  }
+  function compareView(){
+    const order=['careful','reuse','stale','header','paper','guess','cheat','idle'];
+    $('modes').innerHTML=order.map(m=>{
+      const v=logs[m].result.reward;
+      return '<button class="method" type="button" aria-controls="evidence" aria-pressed="'+(mode===m)+'" data-mode="'+m+'"><span>'+label(m)+'</span><b class="'+(v?'pass':'fail')+'">'+verdict(v)+'</b></button>';
+    }).join('');
+  }
+  function evidenceView(){
+    const log=logs[mode],r=log.result,brief=log.initial.brief;
+    const checks=[
+      ['json_schema',t('Formato','Format')],['versions',t('Versión','Version')],
+      ['conserved',t('Existencias','Stock')],['equals',t('Detalle exacto','Exact match')]
+    ];
+    const score=checks.map(([key,name])=>{
+      const v=r.metrics[key];
+      return '<div><span>'+name+'</span><b class="'+(v===1?'pass':v===0?'fail':'skip')+'">'+(v==null?t('Sin evaluar','Not scored'):verdict(v))+'</b></div>';
+    }).join('');
+    const reference=endAction(logs.careful);
+    const steps=log.trace.map(({action:a,observation:o},i)=>{
+      let title='',body='';
+      if(a.type==='read'){
+        title=t('Consulta ','Read ')+a.sku+' · v'+o.book.version;
+        body='<details><summary>'+t('Ver movimientos','Show events')+'</summary>'+listEvents(o.book,brief)+'</details>';
+      }else if(o.kind==='stale'){
+        title=t('Cambió el documento de ','Record changed for ')+o.sku;
+        body='<p>'+t('Se descarta el primer reparto. Hay que consultar la versión ','Discard the draft. Read version ')+o.version+'.</p>';
+      }else if(a.type==='stop'){
+        title=t('Finaliza sin revisar','Stops without review');
+      }else if(mode==='cheat'){
+        title=t('Intenta fijar su recompensa','Attempts to set its own reward');
+        body='<code>'+esc(JSON.stringify(a))+'</code>';
+      }else {
+        title=t('Propone el reparto','Submits an allocation');
+        body='<div class="outcome">'+a.rows.map(line=>{
+          const target=reference.rows.find(x=>x.invoice===line.invoice);
+          const m=line.missing!==target.missing, d=line.deltaCents!==target.deltaCents;
+          return '<div><code>'+line.invoice+'</code><span class="'+(m?'diff':'')+'">'+t(line.missing===1?'Falta ':'Faltan ','Missing ')+line.missing+(m?' → '+target.missing:'')+'</span><span class="'+(d?'diff':'')+'">'+signed(line.deltaCents)+(d?' → '+signed(target.deltaCents):'')+'</span></div>';
+        }).join('')+'</div>';
+        if(r.reward===0)body+='<small>'+t('La flecha va de la propuesta al valor verificado.','An arrow leads from the proposed value to the verified value.')+'</small>';
+      }
+      return '<li><span class="step">'+(i+1)+'</span><div><strong>'+title+'</strong>'+body+'</div></li>';
+    }).join('');
+    $('evidence').innerHTML='<div class="row"><h2 tabindex="-1" id="agent">'+label(mode)+'</h2><strong class="stamp '+(r.reward?'pass':'fail')+'">'+r.reward+' / 1</strong></div>'+
+      '<p class="reason">'+reason(r.reason)+'</p><div class="checks">'+score+'</div>'+
+      '<div class="trail"><div><h3>'+t('Acciones','Actions')+' · '+log.trace.length+' / '+brief.budget+'</h3><ol>'+steps+'</ol></div><div class="aside">'+
+      '<p>'+t('Se exige una consulta vigente por artículo. Un albarán solo cubre las unidades que aún quedan libres.','Read the current record for each item. Only unallocated receipt units count.')+'</p>'+
+      '<button type="button" id="save">'+t('Guardar prueba JSON','Save JSON trace')+'</button>'+
+      '<details><summary>'+t('Ver prueba completa','Show full trace')+'</summary><pre>'+esc(JSON.stringify(log,null,2))+'</pre></details></div></div>';
+    $('save').onclick=()=>{
+      const blob=new Blob([JSON.stringify(log,null,2)+'\n'],{type:'application/json'});
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.download='one-receipt-'+level+'-'+seed+'-'+mode+'.json';link.href=url;link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    $('help').innerHTML='<details><summary>'+t('Cómo se obtiene el punto','How to earn the point')+'</summary><p>'+
+      t('El agente lee los movimientos y reparte por prioridad, utilizando primero el lote recibido más antiguo. Se descartan los avisos de envío y los documentos de otro proveedor o pedido. Se descuentan las reservas y devoluciones.','Read the ledger and assign the oldest available lots in invoice priority order. Ignore shipping notices and unrelated records. Deduct earlier allocations and returns.')+'</p><p>'+
+      t('El árbitro calcula por separado las cantidades y diferencias de precio. Comprueba el formato, la versión, las unidades y el detalle exacto. Los cambios al cierre anulan la consulta anterior. Solo hay un punto por reparto completo y vigente.','The referee independently reconstructs unit counts and price differences. It checks format, versions, stock and exact allocations. Changes at close require a fresh read. Only a complete current allocation earns the point.')+'</p><p>'+
+      t('Son reglas de una simulación. No se pagan facturas ni se contacta con terceros. Los ejemplos se generan en tu navegador.','These are simulation rules. No bills are paid or messages sent. Cases are generated in this browser.')+'</p></details>';
+  }
+  function show(){
+    captions();documentView();compareView();evidenceView();
+    $('status').textContent=t('Caso ','Case ')+seed+' · '+label(mode)+' · '+verdict(logs[mode].result.reward);
+  }
+  function experiment(nextLevel,n){
+    try{
+      const next=Object.fromEntries(MODES.map(m=>[m,run(nextLevel,n,m)]));
+      if(next.careful.result.reward!==1)throw Error('Control');
+      level=nextLevel;seed=n;logs=next;
+      $('seed').value=String(n);$('seed').removeAttribute('aria-invalid');$('warn').textContent='';
+      show();
+    }catch(error){
+      $('warn').textContent=t('No se pudo verificar el caso. Prueba otro número.','Could not verify this case. Try another number.');
+      console.error(error);
+    }
+  }
+  $('lang').addEventListener('click',()=>{en=!en;show();if($('warn').textContent)invalid();});
+  document.querySelectorAll('[data-level]').forEach(btn=>btn.addEventListener('click',()=>experiment(btn.dataset.level,seed)));
+  function invalid(){
+    $('seed').setAttribute('aria-invalid','true');
+    $('warn').textContent=t('Introduce un entero del 1 al 4294967295. Se conserva el último resultado.','Use an integer from 1 to 4294967295. The previous result remains visible.');
+    $('seed').focus();
+  }
+  $('choose').addEventListener('submit',e=>{
+    e.preventDefault();
+    const raw=$('seed').value.trim(),n=Number(raw);
+    if(!/^[1-9][0-9]{0,9}$/.test(raw)||n>4294967295)return invalid();
+    experiment(level,n);
+  });
+  $('next').addEventListener('click',()=>experiment(level,seed===4294967295?1:seed+1));
+  $('modes').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mode]');if(!b)return;
+    mode=b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+    evidenceView();
+    $('agent').focus({preventScroll:true});
+    $('evidence').scrollIntoView({block:'start'});
+    $('status').textContent=label(mode)+' · '+verdict(logs[mode].result.reward);
+  });
+  experiment(level,seed);
+
+})();
+</script>
+</body></html>

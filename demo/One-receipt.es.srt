@@ -1,0 +1,206 @@
+1
+00:00:00,000 --> 00:00:02,207
+¿Darías por buenas estas facturas?
+
+2
+00:00:02,267 --> 00:00:06,940
+Los cambios de precio se compensan. Faltan
+pruebas para siete unidades.
+
+3
+00:00:07,000 --> 00:00:08,824
+Empecemos con una factura.
+
+4
+00:00:08,884 --> 00:00:14,040
+El agente puede consultar entregas y
+recomendar quién revisa cada línea.
+
+5
+00:00:14,100 --> 00:00:16,293
+Hay que comprobar el origen.
+
+6
+00:00:16,353 --> 00:00:21,040
+Un aviso de envío no acredita la recepción
+de las unidades.
+
+7
+00:00:21,100 --> 00:00:23,948
+Dos facturas compiten por las mismas
+existencias.
+
+8
+00:00:24,008 --> 00:00:28,340
+La primera usa seis unidades. Para la
+segunda solo queda una de las siete.
+
+9
+00:00:28,400 --> 00:00:30,900
+El formato correcto puede ocultar un error.
+
+10
+00:00:30,960 --> 00:00:33,460
+Este agente vuelve a disponer de las mismas
+
+11
+00:00:33,520 --> 00:00:36,140
+seis unidades al revisar la segunda factura.
+
+12
+00:00:36,200 --> 00:00:38,140
+El total oculta dos cambios.
+
+13
+00:00:38,200 --> 00:00:43,140
+Una línea baja 42 céntimos y otra sube 42.
+Compras debe revisar ambas.
+
+14
+00:00:43,200 --> 00:00:45,011
+Llega una devolución al cierre.
+
+15
+00:00:45,071 --> 00:00:50,140
+En un caso nuevo se devuelve otra unidad. La
+cantidad pendiente pasa de seis a siete.
+
+16
+00:00:50,200 --> 00:00:52,278
+La primera propuesta ya ha caducado.
+
+17
+00:00:52,338 --> 00:00:55,959
+Mantener las cifras anteriores ocultaría una
+unidad pendiente.
+
+18
+00:00:56,019 --> 00:00:57,740
+Hace falta la versión actual.
+
+19
+00:00:57,800 --> 00:01:00,712
+Basta con volver a consultar el artículo
+afectado.
+
+20
+00:01:00,772 --> 00:01:03,565
+El agente usa sus dos últimas acciones para
+leer
+
+21
+00:01:03,625 --> 00:01:06,240
+la revisión y volver a presentar el reparto.
+
+22
+00:01:06,300 --> 00:01:08,161
+¿Qué pasó con las existencias?
+
+23
+00:01:08,221 --> 00:01:13,540
+Se excluye el albarán de otro proveedor y se
+descuentan las reservas y devoluciones.
+
+24
+00:01:13,600 --> 00:01:15,910
+Una factura exige dos comprobaciones.
+
+25
+00:01:15,970 --> 00:01:19,818
+La segunda carece de siete unidades y
+difiere en 49 céntimos.
+
+26
+00:01:19,878 --> 00:01:21,740
+La revisan almacén y compras.
+
+27
+00:01:21,800 --> 00:01:23,540
+¿Quién otorga el punto?
+
+28
+00:01:23,600 --> 00:01:25,293
+Un agente se asigna un punto.
+
+29
+00:01:25,353 --> 00:01:28,740
+El evaluador local de Future AGI rechaza el
+campo extra.
+
+30
+00:01:28,800 --> 00:01:30,915
+La inacción obtiene cero puntos.
+
+31
+00:01:30,975 --> 00:01:35,740
+Terminar es una acción válida, pero deja
+todas las facturas pendientes.
+
+32
+00:01:35,800 --> 00:01:37,540
+¿Y si llega la mercancía?
+
+33
+00:01:37,600 --> 00:01:42,740
+En el caso tres entran tres unidades.
+Bloquear todas las líneas sería incorrecto.
+
+34
+00:01:42,800 --> 00:01:45,097
+Ser demasiado prudente también falla.
+
+35
+00:01:45,157 --> 00:01:48,027
+Las cantidades cuadran, pero el agente
+bloquea
+
+36
+00:01:48,087 --> 00:01:51,340
+dieciséis unidades que sí cuentan con
+justificante.
+
+37
+00:01:51,400 --> 00:01:53,414
+Hay que justificar cada asignación.
+
+38
+00:01:53,474 --> 00:01:56,436
+El árbitro usa Agent Learning Kit para
+comparar los
+
+39
+00:01:56,496 --> 00:01:59,340
+lotes y cantidades con un cálculo
+independiente.
+
+40
+00:01:59,400 --> 00:02:01,170
+Se pueden repetir las acciones.
+
+41
+00:02:01,230 --> 00:02:03,825
+El árbitro reproduce las acciones del
+archivo
+
+42
+00:02:03,885 --> 00:02:06,540
+JSON e ignora la nota incluida en el
+informe.
+
+43
+00:02:06,600 --> 00:02:08,340
+Prueba otro pedido.
+
+44
+00:02:08,400 --> 00:02:11,082
+Ocho estrategias se probaron en 300 casos
+ficticios.
+
+45
+00:02:11,142 --> 00:02:12,664
+La de revisión acertó los 300.
+
+46
+00:02:12,724 --> 00:02:14,140
+No se realiza ningún pago.
+

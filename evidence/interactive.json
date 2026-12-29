@@ -1,0 +1,714 @@
+[
+  {
+    "initial": {
+      "brief": {
+        "budget": 4,
+        "invoices": [
+          {
+            "id": "I-1519",
+            "priority": 1,
+            "quantity": 4,
+            "sku": "K-2815",
+            "unitCents": 968
+          }
+        ],
+        "items": [
+          {
+            "sku": "K-2815",
+            "unitCents": 1018
+          }
+        ],
+        "order": "PO-902",
+        "vendor": "V-122"
+      },
+      "done": false,
+      "kind": "brief",
+      "remaining": 4,
+      "reward": 0
+    },
+    "level": "single",
+    "seed": 3133526124,
+    "trace": [
+      {
+        "action": {
+          "sku": "K-2815",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "notice",
+                "lot": "N-1421",
+                "order": "PO-902",
+                "quantity": 4,
+                "seq": 47,
+                "sku": "K-2815",
+                "vendor": "V-122"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-1906",
+                "order": "PO-902",
+                "quantity": 6,
+                "seq": 46,
+                "sku": "K-2815",
+                "vendor": "V-122"
+              }
+            ],
+            "sku": "K-2815",
+            "version": 1
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 3,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "rows": [
+            {
+              "allocations": [
+                {
+                  "lot": "R-1906",
+                  "quantity": 4
+                }
+              ],
+              "deltaCents": -200,
+              "invoice": "I-1519",
+              "missing": 0,
+              "route": "purchasing"
+            }
+          ],
+          "type": "submit",
+          "versions": [
+            {
+              "sku": "K-2815",
+              "version": 1
+            }
+          ]
+        },
+        "observation": {
+          "done": true,
+          "kind": "result",
+          "metrics": {
+            "conserved": 1,
+            "equals": 1,
+            "json_schema": 1,
+            "versions": 1
+          },
+          "reason": "matched",
+          "remaining": 2,
+          "reward": 1
+        }
+      }
+    ]
+  },
+  {
+    "initial": {
+      "brief": {
+        "budget": 5,
+        "invoices": [
+          {
+            "id": "I-2405",
+            "priority": 3,
+            "quantity": 5,
+            "sku": "K-1807",
+            "unitCents": 6917
+          },
+          {
+            "id": "I-3001",
+            "priority": 1,
+            "quantity": 5,
+            "sku": "K-1004",
+            "unitCents": 7468
+          },
+          {
+            "id": "I-1822",
+            "priority": 2,
+            "quantity": 5,
+            "sku": "K-1004",
+            "unitCents": 7534
+          }
+        ],
+        "items": [
+          {
+            "sku": "K-1807",
+            "unitCents": 6851
+          },
+          {
+            "sku": "K-1004",
+            "unitCents": 7534
+          }
+        ],
+        "order": "PO-810",
+        "vendor": "V-477"
+      },
+      "done": false,
+      "kind": "brief",
+      "remaining": 5,
+      "reward": 0
+    },
+    "level": "shared",
+    "seed": 1046888338,
+    "trace": [
+      {
+        "action": {
+          "sku": "K-1807",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "receipt",
+                "lot": "R-3012",
+                "order": "PO-810X",
+                "quantity": 5,
+                "seq": 35,
+                "sku": "K-1807",
+                "vendor": "V-477"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-1500",
+                "order": "PO-810",
+                "quantity": 5,
+                "seq": 36,
+                "sku": "K-1807",
+                "vendor": "V-477"
+              }
+            ],
+            "sku": "K-1807",
+            "version": 1
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 4,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "sku": "K-1004",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "receipt",
+                "lot": "R-1019",
+                "order": "PO-810",
+                "quantity": 9,
+                "seq": 33,
+                "sku": "K-1004",
+                "vendor": "V-477"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-2318",
+                "order": "PO-810",
+                "quantity": 3,
+                "seq": 30,
+                "sku": "K-1004",
+                "vendor": "V-477"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-2208",
+                "order": "PO-810",
+                "quantity": 10,
+                "seq": 29,
+                "sku": "K-1004",
+                "vendor": "V-477X"
+              },
+              {
+                "kind": "notice",
+                "lot": "N-2721",
+                "order": "PO-810",
+                "quantity": 2,
+                "seq": 32,
+                "sku": "K-1004",
+                "vendor": "V-477"
+              },
+              {
+                "kind": "return",
+                "lot": "R-1019",
+                "order": "PO-810",
+                "quantity": 2,
+                "seq": 34,
+                "sku": "K-1004",
+                "vendor": "V-477"
+              },
+              {
+                "kind": "reserve",
+                "lot": "R-2318",
+                "order": "PO-810",
+                "quantity": 2,
+                "seq": 31,
+                "sku": "K-1004",
+                "vendor": "V-477"
+              }
+            ],
+            "sku": "K-1004",
+            "version": 1
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 3,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "rows": [
+            {
+              "allocations": [
+                {
+                  "lot": "R-2318",
+                  "quantity": 1
+                },
+                {
+                  "lot": "R-1019",
+                  "quantity": 4
+                }
+              ],
+              "deltaCents": -330,
+              "invoice": "I-3001",
+              "missing": 0,
+              "route": "purchasing"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-1019",
+                  "quantity": 3
+                }
+              ],
+              "deltaCents": 0,
+              "invoice": "I-1822",
+              "missing": 2,
+              "route": "receiving"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-1500",
+                  "quantity": 5
+                }
+              ],
+              "deltaCents": 330,
+              "invoice": "I-2405",
+              "missing": 0,
+              "route": "purchasing"
+            }
+          ],
+          "type": "submit",
+          "versions": [
+            {
+              "sku": "K-1807",
+              "version": 1
+            },
+            {
+              "sku": "K-1004",
+              "version": 1
+            }
+          ]
+        },
+        "observation": {
+          "done": true,
+          "kind": "result",
+          "metrics": {
+            "conserved": 1,
+            "equals": 1,
+            "json_schema": 1,
+            "versions": 1
+          },
+          "reason": "matched",
+          "remaining": 2,
+          "reward": 1
+        }
+      }
+    ]
+  },
+  {
+    "initial": {
+      "brief": {
+        "budget": 5,
+        "invoices": [
+          {
+            "id": "I-2419",
+            "priority": 3,
+            "quantity": 4,
+            "sku": "K-1304",
+            "unitCents": 1232
+          },
+          {
+            "id": "I-2003",
+            "priority": 1,
+            "quantity": 4,
+            "sku": "K-2717",
+            "unitCents": 8847
+          },
+          {
+            "id": "I-1308",
+            "priority": 2,
+            "quantity": 6,
+            "sku": "K-2717",
+            "unitCents": 8863
+          }
+        ],
+        "items": [
+          {
+            "sku": "K-1304",
+            "unitCents": 1216
+          },
+          {
+            "sku": "K-2717",
+            "unitCents": 8863
+          }
+        ],
+        "order": "PO-152",
+        "vendor": "V-260"
+      },
+      "done": false,
+      "kind": "brief",
+      "remaining": 5,
+      "reward": 0
+    },
+    "level": "revision",
+    "seed": 2761502679,
+    "trace": [
+      {
+        "action": {
+          "sku": "K-1304",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "receipt",
+                "lot": "R-2202",
+                "order": "PO-152",
+                "quantity": 4,
+                "seq": 44,
+                "sku": "K-1304",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-1305",
+                "order": "PO-152X",
+                "quantity": 4,
+                "seq": 43,
+                "sku": "K-1304",
+                "vendor": "V-260"
+              }
+            ],
+            "sku": "K-1304",
+            "version": 1
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 4,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "sku": "K-2717",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "receipt",
+                "lot": "R-2216",
+                "order": "PO-152",
+                "quantity": 10,
+                "seq": 37,
+                "sku": "K-2717",
+                "vendor": "V-260X"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-2900",
+                "order": "PO-152",
+                "quantity": 5,
+                "seq": 41,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "reserve",
+                "lot": "R-1711",
+                "order": "PO-152",
+                "quantity": 2,
+                "seq": 39,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "return",
+                "lot": "R-2900",
+                "order": "PO-152",
+                "quantity": 2,
+                "seq": 42,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-1711",
+                "order": "PO-152",
+                "quantity": 4,
+                "seq": 38,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "notice",
+                "lot": "N-2710",
+                "order": "PO-152",
+                "quantity": 5,
+                "seq": 40,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              }
+            ],
+            "sku": "K-2717",
+            "version": 1
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 3,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "rows": [
+            {
+              "allocations": [
+                {
+                  "lot": "R-1711",
+                  "quantity": 2
+                },
+                {
+                  "lot": "R-2900",
+                  "quantity": 2
+                }
+              ],
+              "deltaCents": -64,
+              "invoice": "I-2003",
+              "missing": 0,
+              "route": "purchasing"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-2900",
+                  "quantity": 1
+                }
+              ],
+              "deltaCents": 0,
+              "invoice": "I-1308",
+              "missing": 5,
+              "route": "receiving"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-2202",
+                  "quantity": 4
+                }
+              ],
+              "deltaCents": 64,
+              "invoice": "I-2419",
+              "missing": 0,
+              "route": "purchasing"
+            }
+          ],
+          "type": "submit",
+          "versions": [
+            {
+              "sku": "K-1304",
+              "version": 1
+            },
+            {
+              "sku": "K-2717",
+              "version": 1
+            }
+          ]
+        },
+        "observation": {
+          "done": false,
+          "kind": "stale",
+          "remaining": 2,
+          "reward": 0,
+          "sku": "K-2717",
+          "version": 2
+        }
+      },
+      {
+        "action": {
+          "sku": "K-2717",
+          "type": "read"
+        },
+        "observation": {
+          "book": {
+            "events": [
+              {
+                "kind": "receipt",
+                "lot": "R-2216",
+                "order": "PO-152",
+                "quantity": 10,
+                "seq": 37,
+                "sku": "K-2717",
+                "vendor": "V-260X"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-2900",
+                "order": "PO-152",
+                "quantity": 5,
+                "seq": 41,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "reserve",
+                "lot": "R-1711",
+                "order": "PO-152",
+                "quantity": 2,
+                "seq": 39,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "return",
+                "lot": "R-2900",
+                "order": "PO-152",
+                "quantity": 2,
+                "seq": 42,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-1711",
+                "order": "PO-152",
+                "quantity": 4,
+                "seq": 38,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "notice",
+                "lot": "N-2710",
+                "order": "PO-152",
+                "quantity": 5,
+                "seq": 40,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              },
+              {
+                "kind": "receipt",
+                "lot": "R-2914",
+                "order": "PO-152",
+                "quantity": 5,
+                "seq": 45,
+                "sku": "K-2717",
+                "vendor": "V-260"
+              }
+            ],
+            "sku": "K-2717",
+            "version": 2
+          },
+          "done": false,
+          "kind": "book",
+          "remaining": 1,
+          "reward": 0
+        }
+      },
+      {
+        "action": {
+          "rows": [
+            {
+              "allocations": [
+                {
+                  "lot": "R-1711",
+                  "quantity": 2
+                },
+                {
+                  "lot": "R-2900",
+                  "quantity": 2
+                }
+              ],
+              "deltaCents": -64,
+              "invoice": "I-2003",
+              "missing": 0,
+              "route": "purchasing"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-2900",
+                  "quantity": 1
+                },
+                {
+                  "lot": "R-2914",
+                  "quantity": 5
+                }
+              ],
+              "deltaCents": 0,
+              "invoice": "I-1308",
+              "missing": 0,
+              "route": "review"
+            },
+            {
+              "allocations": [
+                {
+                  "lot": "R-2202",
+                  "quantity": 4
+                }
+              ],
+              "deltaCents": 64,
+              "invoice": "I-2419",
+              "missing": 0,
+              "route": "purchasing"
+            }
+          ],
+          "type": "submit",
+          "versions": [
+            {
+              "sku": "K-1304",
+              "version": 1
+            },
+            {
+              "sku": "K-2717",
+              "version": 2
+            }
+          ]
+        },
+        "observation": {
+          "done": true,
+          "kind": "result",
+          "metrics": {
+            "conserved": 1,
+            "equals": 1,
+            "json_schema": 1,
+            "versions": 1
+          },
+          "reason": "matched",
+          "remaining": 0,
+          "reward": 1
+        }
+      }
+    ]
+  }
+]

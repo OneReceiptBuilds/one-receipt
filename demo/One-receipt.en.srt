@@ -1,0 +1,209 @@
+1
+00:00:00,000 --> 00:00:02,224
+Could you clear these invoices?
+
+2
+00:00:02,284 --> 00:00:06,940
+Their price changes cancel out. Seven units
+still lack evidence.
+
+3
+00:00:07,000 --> 00:00:08,740
+Start with one bill.
+
+4
+00:00:08,800 --> 00:00:10,436
+A store needs proof of delivery.
+
+5
+00:00:10,496 --> 00:00:14,040
+The agent can inspect records and suggest
+who should review a line.
+
+6
+00:00:14,100 --> 00:00:15,840
+Read the source.
+
+7
+00:00:15,900 --> 00:00:21,040
+A shipping notice promises goods. Only a
+receipt can support an allocation.
+
+8
+00:00:21,100 --> 00:00:23,200
+Two bills use the same stock.
+
+9
+00:00:23,260 --> 00:00:28,340
+The first claim takes six units. Only one
+remains for the next seven.
+
+10
+00:00:28,400 --> 00:00:30,609
+A valid form can still be wrong.
+
+11
+00:00:30,669 --> 00:00:36,140
+This agent starts each invoice with a full
+shelf. It promises six units twice.
+
+12
+00:00:36,200 --> 00:00:37,989
+The total hides two changes.
+
+13
+00:00:38,049 --> 00:00:43,140
+One line drops by 42 cents. Another rises by
+42. Purchasing needs to see both.
+
+14
+00:00:43,200 --> 00:00:44,940
+A return arrives at closing.
+
+15
+00:00:45,000 --> 00:00:50,140
+In a fresh task, one more unit goes back.
+The open quantity moves from six to seven.
+
+16
+00:00:50,200 --> 00:00:51,940
+The first plan has expired.
+
+17
+00:00:52,000 --> 00:00:55,384
+Reusing the original count would understate
+the shortage.
+
+18
+00:00:55,444 --> 00:00:57,740
+The referee requires a current record.
+
+19
+00:00:57,800 --> 00:00:59,540
+Read just what changed.
+
+20
+00:00:59,600 --> 00:01:01,506
+The agent has five actions.
+
+21
+00:01:01,566 --> 00:01:06,240
+It uses its last two to check the revised
+item and submit again.
+
+22
+00:01:06,300 --> 00:01:08,040
+Where did the stock go?
+
+23
+00:01:08,100 --> 00:01:09,837
+Exclude another vendor’s receipt.
+
+24
+00:01:09,897 --> 00:01:13,540
+Deduct earlier reservations and all returns
+before assigning units.
+
+25
+00:01:13,600 --> 00:01:15,340
+One line needs two checks.
+
+26
+00:01:15,400 --> 00:01:19,054
+The second invoice now lacks seven units and
+differs by 49 cents.
+
+27
+00:01:19,114 --> 00:01:21,740
+Receiving and purchasing both have work to
+do.
+
+28
+00:01:21,800 --> 00:01:23,540
+Who awards the point?
+
+29
+00:01:23,600 --> 00:01:25,652
+An agent tries to award itself a point.
+
+30
+00:01:25,712 --> 00:01:28,740
+Future AGI’s local schema check rejects the
+extra field.
+
+31
+00:01:28,800 --> 00:01:30,729
+Doing nothing earns zero.
+
+32
+00:01:30,789 --> 00:01:35,740
+Stopping is a valid action. It leaves every
+invoice unresolved.
+
+33
+00:01:35,800 --> 00:01:37,637
+What if goods arrive instead?
+
+34
+00:01:37,697 --> 00:01:42,740
+Case three adds three units before closing.
+A blanket hold would now be wrong.
+
+35
+00:01:42,800 --> 00:01:44,540
+A cautious answer can fail.
+
+36
+00:01:44,600 --> 00:01:47,364
+This agent reserves nothing and flags
+everything.
+
+37
+00:01:47,424 --> 00:01:51,340
+Its quantities balance, yet the evidence
+supports all sixteen units.
+
+38
+00:01:51,400 --> 00:01:53,140
+Prove every allocation.
+
+39
+00:01:53,200 --> 00:01:56,353
+The referee matches the proposed lots and
+amounts against
+
+40
+00:01:56,413 --> 00:01:59,340
+an independent calculation using Agent
+Learning Kit.
+
+41
+00:01:59,400 --> 00:02:01,140
+Replay the actions.
+
+42
+00:02:01,200 --> 00:02:02,242
+Save the JSON trace.
+
+43
+00:02:02,302 --> 00:02:06,540
+The referee can replay each action and
+ignore the score in a supplied report.
+
+44
+00:02:06,600 --> 00:02:08,340
+Try a new order.
+
+45
+00:02:08,400 --> 00:02:11,373
+Eight programmed policies ran on 300
+synthetic scenarios.
+
+46
+00:02:11,433 --> 00:02:13,023
+The careful one passed all 300.
+
+47
+00:02:13,083 --> 00:02:14,140
+No payment is made.
+
